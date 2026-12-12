@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Processing Fee Calculator (Stripe vs PayPal vs Wise) | StackMargin</title>
+  <meta name="description" content="Compare Stripe, PayPal, Square, Helcim, and Wise Business processing fees by monthly volume, average order value, and international share. See your exact annual savings.">
+  <link rel="canonical" href="https://stackmargin.netlify.app/payment-fee-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Payment Processing Fee Calculator — StackMargin">
+  <meta property="og:description" content="Calculate and compare real monthly and annual fees across Stripe, PayPal, Square, Helcim, and Wise Business.">
+  <meta property="og:url" content="https://stackmargin.netlify.app/payment-fee-calculator/">
+  <meta property="og:site_name" content="StackMargin">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Payment Processing Fee Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://stackmargin.netlify.app/payment-fee-calculator/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which payment processor has the lowest fees for online businesses?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For B2B invoices and international bank transfers, Wise Business is typically the lowest-cost option because it avoids card network markups and uses the mid-market exchange rate. For credit card checkouts above $10,000/month, interchange-plus processors like Helcim often beat flat-rate 2.9% + $0.30 pricing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why are PayPal fees higher than Stripe for international sales?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PayPal Standard Checkout charges 3.49% + $0.49 domestically, plus a 1.5% international fee and a currency conversion spread that often adds 3% to 4%. Stripe charges 2.9% + $0.30 domestically, +1.5% for international cards, and +1% for currency conversion."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does average order value (AOV) affect effective processing rate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every card transaction includes a fixed per-transaction fee (such as $0.30 or $0.49). On a $10 order, $0.30 adds 3.0% on top of the percentage rate, pushing your effective fee near 5.9%. On a $500 invoice, that same $0.30 is only 0.06%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are payment processing fees tax-deductible?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, in most jurisdictions merchant and payment processing fees are ordinary business expenses that reduce your taxable net income, though reducing fees still directly improves cash flow and net profit margin."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Stack<span>Margin</span></a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/">All Calculators</a>
+        <a href="/payment-fee-calculator/" aria-current="page">Payment Fees</a>
+        <a href="/ecommerce-profit-margin-calculator/">Ecommerce Margin</a>
+        <a href="/freelance-rate-calculator/">Freelance Rate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span>Payment Processing Fee Calculator</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Payment Processing Fee Calculator</h1>
+      <p>Model your exact monthly and annual fees across Stripe, PayPal, Square, Helcim, and Wise Business based on order size, volume, and cross-border share.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Calculator">
+      <div class="panel">
+        <h2>Your Payment Volume</h2>
+        <div class="form-group">
+          <label for="monthly-volume">Monthly Gross Volume (USD)</label>
+          <input type="number" id="monthly-volume" value="15000" min="0" step="100">
+          <span class="input-hint">Total gross sales or invoices processed per month.</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="aov">Average Order / Invoice ($)</label>
+            <input type="number" id="aov" value="120" min="1" step="1">
+            <span class="input-hint">Higher AOV reduces fixed $0.30–$0.49 drag.</span>
+          </div>
+          <div class="form-group">
+            <label for="intl-share">International Share (%)</label>
+            <input type="number" id="intl-share" value="25" min="0" max="100" step="1">
+            <span class="input-hint">Share of volume from foreign cards/banks.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="fx-needed">Currency Conversion Required on International Volume?</label>
+          <select id="fx-needed">
+            <option value="yes" selected>Yes — Cross-currency (FX conversion applies)</option>
+            <option value="no">No — Same currency settlement</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Estimated Fee Breakdown</h2>
+        <div class="metric-grid">
+          <div class="metric-card is-winner">
+            <div class="metric-label">Lowest Monthly Cost</div>
+            <div class="metric-value" id="res-lowest-cost">$0.00</div>
+            <div class="metric-sub" id="res-lowest-name">Calculating...</div>
+          </div>
+          <div class="metric-card is-warn">
+            <div class="metric-label">Potential Annual Savings</div>
+            <div class="metric-value" id="res-annual-savings">$0.00</div>
+            <div class="metric-sub" id="res-savings-sub">Highest vs. lowest provider</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Monthly Transactions</div>
+            <div class="metric-value" id="res-tx-count">0</div>
+            <div class="metric-sub">Based on gross volume / AOV</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Stripe Effective Rate</div>
+            <div class="metric-value" id="res-stripe-rate">0.0%</div>
+            <div class="metric-sub" id="res-stripe-cost">$0.00 / mo</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comparison-table" aria-label="Provider Fee Comparison">
+            <thead>
+              <tr>
+                <th>Provider</th>
+                <th>Monthly Fee</th>
+                <th>Effective %</th>
+                <th>Annual Cost</th>
+              </tr>
+            </thead>
+            <tbody id="provider-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div id="monetization-cta"></div>
+
+    <section class="content-section">
+      <h2>Methodology &amp; Fee Formulas</h2>
+      <p>Each provider's monthly fee is calculated by splitting your gross volume into domestic and international transactions, then applying standard published percentage rates, per-transaction fixed fees, and cross-border/FX surcharges:</p>
+      <div class="formula-box">
+        Transactions = Monthly Volume / Average Order Value<br>
+        Monthly Fee = (Domestic Vol * Domestic %) + (Intl Vol * (Domestic % + Intl % + FX %)) + (Transactions * Fixed Fee)
+      </div>
+      <p><strong>Assumed Standard Published Rates (US Baseline):</strong></p>
+      <ul>
+        <li><strong>Stripe (Online Cards):</strong> 2.90% + $0.30 domestic; +1.50% international card; +1.00% currency conversion.</li>
+        <li><strong>PayPal (Standard Checkout):</strong> 3.49% + $0.49 domestic; +1.50% international; +3.00% FX conversion spread.</li>
+        <li><strong>Square (Online):</strong> 2.90% + $0.30 domestic; international/FX estimated at +1.50% / +1.00% for cross-border cards.</li>
+        <li><strong>Helcim (Interchange-Plus Est.):</strong> ~2.45% + $0.25 blended online card estimate (actual interchange varies by card type and volume).</li>
+        <li><strong>Wise Business (Bank/Invoice Transfers):</strong> $0 on domestic local bank receives; ~0.45% average FX conversion on cross-border volume.</li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Which payment processor has the lowest fees for online businesses?</h3>
+          <p>For B2B invoices and international bank transfers, Wise Business is typically the lowest-cost option because it avoids card network markups and uses the mid-market exchange rate. For credit card checkouts above $10,000/month, interchange-plus processors like Helcim often beat flat-rate 2.9% + $0.30 pricing.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why are PayPal fees higher than Stripe for international sales?</h3>
+          <p>PayPal Standard Checkout charges 3.49% + $0.49 domestically, plus a 1.5% international fee and a currency conversion spread that often adds 3% to 4%. Stripe charges 2.9% + $0.30 domestically, +1.5% for international cards, and +1% for currency conversion.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does average order value (AOV) affect effective processing rate?</h3>
+          <p>Every card transaction includes a fixed per-transaction fee (such as $0.30 or $0.49). On a $10 order, $0.30 adds 3.0% on top of the percentage rate, pushing your effective fee near 5.9%. On a $500 invoice, that same $0.30 is only 0.06%.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Are payment processing fees tax-deductible?</h3>
+          <p>Yes, in most jurisdictions merchant and payment processing fees are ordinary business expenses that reduce your taxable net income, though reducing fees still directly improves cash flow and net profit margin.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-tools"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StackMargin</strong> — Practical financial &amp; SaaS calculators.</div>
+      <div>Rates are standard published estimates; verify custom enterprise pricing with your provider.</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/core.js"></script>
+  <script>
+    (function () {
+      var SM = window.StackMargin;
+      var volumeEl = document.getElementById("monthly-volume");
+      var aovEl = document.getElementById("aov");
+      var intlEl = document.getElementById("intl-share");
+      var fxEl = document.getElementById("fx-needed");
+
+      var resLowestCost = document.getElementById("res-lowest-cost");
+      var resLowestName = document.getElementById("res-lowest-name");
+      var resAnnualSavings = document.getElementById("res-annual-savings");
+      var resSavingsSub = document.getElementById("res-savings-sub");
+      var resTxCount = document.getElementById("res-tx-count");
+      var resStripeRate = document.getElementById("res-stripe-rate");
+      var resStripeCost = document.getElementById("res-stripe-cost");
+      var tableBody = document.getElementById("provider-table-body");
+
+      var PROVIDERS = [
+        { name: "Wise Business (Bank/FX)", domPct: 0.0, fixed: 0.0, intlPct: 0.0, fxPct: 0.0045 },
+        { name: "Helcim (Interchange+ Est.)", domPct: 0.0245, fixed: 0.25, intlPct: 0.01, fxPct: 0.01 },
+        { name: "Stripe (Cards)", domPct: 0.029, fixed: 0.30, intlPct: 0.015, fxPct: 0.01 },
+        { name: "Square (Online)", domPct: 0.029, fixed: 0.30, intlPct: 0.015, fxPct: 0.01 },
+        { name: "PayPal (Standard)", domPct: 0.0349, fixed: 0.49, intlPct: 0.015, fxPct: 0.03 }
+      ];
+
+      function calculate() {
+        var volume = SM.clampMin(SM.safeNumber(volumeEl.value, 0), 0);
+        var aov = SM.clampMin(SM.safeNumber(aovEl.value, 1), 1);
+        var intlPctShare = Math.min(100, SM.clampMin(SM.safeNumber(intlEl.value, 0), 0)) / 100;
+        var hasFx = fxEl.value === "yes";
+
+        var txCount = volume > 0 ? volume / aov : 0;
+        var domVolume = volume * (1 - intlPctShare);
+        var intlVolume = volume * intlPctShare;
+
+        var results = PROVIDERS.map(function (p) {
+          var intlRate = p.domPct + p.intlPct + (hasFx ? p.fxPct : 0);
+          var monthlyFee = volume > 0 ? (domVolume * p.domPct) + (intlVolume * intlRate) + (txCount * p.fixed) : 0;
+          var effectiveRate = volume > 0 ? (monthlyFee / volume) * 100 : 0;
+          return {
+            name: p.name,
+            monthlyFee: monthlyFee,
+            effectiveRate: effectiveRate,
+            annualCost: monthlyFee * 12
+          };
+        });
+
+        results.sort(function (a, b) {
+          return a.monthlyFee - b.monthlyFee;
+        });
+
+        var lowest = results[0];
+        var highest = results[results.length - 1];
+        var annualSavings = Math.max(0, (highest.monthlyFee - lowest.monthlyFee) * 12);
+        var stripeObj = results.find(function (r) { return r.name.indexOf("Stripe") === 0; }) || lowest;
+
+        resLowestCost.textContent = SM.formatCurrency(lowest.monthlyFee);
+        resLowestName.textContent = lowest.name + " (" + SM.formatPercent(lowest.effectiveRate, 2) + ")";
+        resAnnualSavings.textContent = SM.formatCurrency(annualSavings, "USD", 0);
+        resSavingsSub.textContent = highest.name.split(" ")[0] + " vs. " + lowest.name.split(" ")[0];
+        resTxCount.textContent = SM.formatNumber(Math.round(txCount));
+        resStripeRate.textContent = SM.formatPercent(stripeObj.effectiveRate, 2);
+        resStripeCost.textContent = SM.formatCurrency(stripeObj.monthlyFee) + " / mo";
+
+        tableBody.innerHTML = results
+          .map(function (r, idx) {
+            var isWinner = idx === 0 && volume > 0;
+            return (
+              '<tr class="' + (isWinner ? "winner-row" : "") + '">' +
+              "<td>" + r.name + (isWinner ? '<span class="winner-badge">Lowest Cost</span>' : "") + "</td>" +
+              "<td>" + SM.formatCurrency(r.monthlyFee) + "</td>" +
+              "<td>" + SM.formatPercent(r.effectiveRate, 2) + "</td>" +
+              "<td>" + SM.formatCurrency(r.annualCost, "USD", 0) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        var contextMsg = volume > 0
+          ? "At " + SM.formatCurrency(volume, "USD", 0) + "/mo, choosing the lowest-fee rail saves up to " + SM.formatCurrency(annualSavings, "USD", 0) + "/year."
+          : "Enter your monthly volume above to calculate exact provider savings.";
+
+        SM.renderMonetization("monetization-cta", "payment-processors", contextMsg);
+      }
+
+      [volumeEl, aovEl, intlEl].forEach(function (el) {
+        el.addEventListener("input", calculate);
+      });
+      fxEl.addEventListener("change", calculate);
+
+      calculate();
+      SM.renderRelatedTools("related-tools", "payment-fee-calculator");
+    })();
+  </script>
+</body>
+</html>
