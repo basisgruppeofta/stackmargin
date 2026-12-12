@@ -137,6 +137,30 @@
       category: "Payments & FX",
       description:
         "Compare Wise Business, Mercury, Payoneer, and traditional banks on multi-currency receiving and FX spreads."
+    },
+    {
+      slug: "best-email-platform-10k-subscribers",
+      url: "/best-email-platform-10k-subscribers/",
+      title: "Best Email Marketing Platform for 10,000+ Subscribers",
+      category: "SaaS & Email",
+      description:
+        "Compare Brevo, Kit, ActiveCampaign, and Mailchimp when your list scales past 10,000 to 100,000+ contacts."
+    },
+    {
+      slug: "best-ecommerce-platform-low-margin",
+      url: "/best-ecommerce-platform-low-margin/",
+      title: "Best Ecommerce Platform for Low-Margin Physical Products",
+      category: "Ecommerce",
+      description:
+        "Compare Shopify, WooCommerce + Hostinger, and BigCommerce when every 0.5% in fees impacts net margin."
+    },
+    {
+      slug: "best-accounting-software-consultants",
+      url: "/best-accounting-software-consultants/",
+      title: "Best Accounting Software for Solo Consultants",
+      category: "Freelance & Agency",
+      description:
+        "Compare FreshBooks, Xero, Wave, and QuickBooks on retainer invoicing, time tracking, and multi-currency."
     }
   ];
 
