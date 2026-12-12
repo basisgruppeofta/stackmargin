@@ -73,6 +73,22 @@
       category: "SaaS & Email",
       description:
         "Determine optimal annual-plan discount % to maximize upfront cashflow without eroding 12-month customer LTV."
+    },
+    {
+      slug: "fulfillment-cost-calculator",
+      url: "/fulfillment-cost-calculator/",
+      title: "3PL & Dropshipping Fulfillment Cost Calculator",
+      category: "Ecommerce",
+      description:
+        "Compare self-fulfillment vs. 3PL pick-and-pack, storage, and carrier shipping discounts vs. dropshipping."
+    },
+    {
+      slug: "cloud-hosting-cost-calculator",
+      url: "/cloud-hosting-cost-calculator/",
+      title: "Cloud Hosting TCO Calculator",
+      category: "SaaS & Email",
+      description:
+        "Compare Managed WordPress, Cloudways, VPS, and static edge hosting costs including DevOps maintenance hours."
     }
   ];
 
