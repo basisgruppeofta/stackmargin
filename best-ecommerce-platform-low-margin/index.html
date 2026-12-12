@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Ecommerce Platform for Low-Margin Physical Products | StackMargin</title>
+  <meta name="description" content="Compare Shopify Basic, Shopify Grow, WooCommerce + Hostinger, and BigCommerce for low-margin physical products where every 0.5% fee matters.">
+  <link rel="canonical" href="https://stackmargin.netlify.app/best-ecommerce-platform-low-margin/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Best Ecommerce Platform for Low-Margin Physical Products — StackMargin">
+  <meta property="og:description" content="Protect thin product margins by comparing platform fees, card rates, and fixed monthly overhead.">
+  <meta property="og:url" content="https://stackmargin.netlify.app/best-ecommerce-platform-low-margin/">
+  <meta property="og:site_name" content="StackMargin">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Low-Margin Ecommerce Platform Comparison",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://stackmargin.netlify.app/best-ecommerce-platform-low-margin/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which ecommerce platform is best for low-margin physical products?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If you have high fixed overhead sensitivity and organic/SEO traffic, WooCommerce on managed hosting (like Hostinger) minimizes fixed monthly platform fees and charges $0 platform transaction surcharges. For paid-ad D2C stores, Shopify with Shopify Payments often wins through higher checkout conversion rates."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do transaction surcharges hurt low-margin stores so much?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If your pre-platform net margin is only 12%, an extra 1%–2% third-party gateway fee wipes out 8% to 17% of your total profit. Always use native payments (Shopify Payments) or zero-surcharge platforms (WooCommerce/BigCommerce)."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Stack<span>Margin</span></a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/">All Calculators</a>
+        <a href="/payment-fee-calculator/">Payment Fees</a>
+        <a href="/ecommerce-profit-margin-calculator/">Ecommerce Margin</a>
+        <a href="/freelance-rate-calculator/">Freelance Rate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span>Best Ecommerce Platform for Low-Margin Physical Products</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Best Ecommerce Platform for Low-Margin Physical Products</h1>
+      <p>When your product margin is 10%–20%, every 0.5% in gateway fees and $100/mo in app bloat directly hits net profit. Compare Shopify, WooCommerce, and BigCommerce.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Low-Margin Platform Comparison">
+      <div class="panel">
+        <h2>Store Economics</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gmv">Monthly Store Sales ($)</label>
+            <input type="number" id="gmv" value="18000" min="1000" step="1000">
+          </div>
+          <div class="form-group">
+            <label for="aov">Average Order Value ($)</label>
+            <input type="number" id="aov" value="55" min="5" step="5">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="net-margin">Pre-Platform Profit Margin (%)</label>
+          <input type="number" id="net-margin" value="15" min="1" max="60" step="1">
+          <span class="input-hint">Margin after COGS, shipping &amp; ads—before platform/card fees.</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Platform Margin Impact Matrix</h2>
+        <div class="metric-grid">
+          <div class="metric-card is-winner">
+            <div class="metric-label">Highest Remaining Net Profit</div>
+            <div class="metric-value" id="res-best-profit">$0/mo</div>
+            <div class="metric-sub" id="res-best-plat">Calculating...</div>
+          </div>
+          <div class="metric-card is-warn">
+            <div class="metric-label">Lowest Platform Fee %</div>
+            <div class="metric-value" id="res-best-pct">0.0%</div>
+            <div class="metric-sub">Of gross sales</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comparison-table" aria-label="Low-Margin Platform Comparison">
+            <thead>
+              <tr>
+                <th>Platform Stack</th>
+                <th>Monthly Cost</th>
+                <th>% of GMV</th>
+                <th>Net Profit Left</th>
+              </tr>
+            </thead>
+            <tbody id="ecom-matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div id="monetization-cta"></div>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Which ecommerce platform is best for low-margin physical products?</h3>
+          <p>If you have high fixed overhead sensitivity and organic/SEO traffic, WooCommerce on managed hosting (like Hostinger) minimizes fixed monthly platform fees and charges $0 platform transaction surcharges. For paid-ad D2C stores, Shopify with Shopify Payments often wins through higher checkout conversion rates.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why do transaction surcharges hurt low-margin stores so much?</h3>
+          <p>If your pre-platform net margin is only 12%, an extra 1%–2% third-party gateway fee wipes out 8% to 17% of your total profit. Always use native payments (Shopify Payments) or zero-surcharge platforms (WooCommerce/BigCommerce).</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-tools"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StackMargin</strong> — Practical financial &amp; SaaS calculators.</div>
+      <div>Assumes standard card processing (2.9% + $0.30 on Basic/Woo/BigCommerce, 2.7% + $0.30 on Shopify Grow).</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/core.js"></script>
+  <script>
+    (function () {
+      var SM = window.StackMargin;
+      var gmvEl = document.getElementById("gmv");
+      var aovEl = document.getElementById("aov");
+      var marginEl = document.getElementById("net-margin");
+      var resBestProfit = document.getElementById("res-best-profit");
+      var resBestPlat = document.getElementById("res-best-plat");
+      var resBestPct = document.getElementById("res-best-pct");
+      var tableBody = document.getElementById("ecom-matrix-body");
+
+      function calculate() {
+        var gmv = SM.clampMin(SM.safeNumber(gmvEl.value, 1000), 100);
+        var aov = SM.clampMin(SM.safeNumber(aovEl.value, 5), 1);
+        var marginPct = Math.min(60, SM.clampMin(SM.safeNumber(marginEl.value, 1), 1)) / 100;
+        var orders = gmv / aov;
+        var preProfit = gmv * marginPct;
+
+        var stacks = [
+          { name: "Hostinger + WooCommerce (Helcim/Stripe)", fixed: 12, rate: 0.025, perOrder: 0.25 },
+          { name: "Shopify Basic (Shopify Payments)", fixed: 29, rate: 0.029, perOrder: 0.30 },
+          { name: "Shopify Grow (Shopify Payments)", fixed: 79, rate: 0.027, perOrder: 0.30 },
+          { name: "BigCommerce Standard", fixed: 29, rate: 0.029, perOrder: 0.30 }
+        ];
+
+        var rows = stacks.map(function (s) {
+          var cost = s.fixed + (gmv * s.rate) + (orders * s.perOrder);
+          return {
+            name: s.name,
+            cost: cost,
+            pct: (cost / gmv) * 100,
+            netLeft: preProfit - cost
+          };
+        });
+
+        rows.sort(function (a, b) { return b.netLeft - a.netLeft; });
+        var best = rows[0];
+
+        resBestProfit.textContent = SM.formatCurrency(best.netLeft, "USD", 0) + "/mo";
+        resBestPlat.textContent = best.name;
+        resBestPct.textContent = SM.formatPercent(best.pct, 2);
+
+        tableBody.innerHTML = rows.map(function (r, idx) {
+          var isWin = idx === 0;
+          return (
+            '<tr class="' + (isWin ? "winner-row" : "") + '">' +
+            "<td>" + r.name + (isWin ? '<span class="winner-badge">Highest Net</span>' : "") + "</td>" +
+            "<td>" + SM.formatCurrency(r.cost, "USD", 0) + "</td>" +
+            "<td>" + SM.formatPercent(r.pct, 2) + "</td>" +
+            "<td>" + SM.formatCurrency(r.netLeft, "USD", 0) + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        SM.renderMonetization("monetization-cta", "ecommerce-platforms", "On a " + Math.round(marginPct * 100) + "% pre-platform margin, minimizing fixed & card fees preserves " + SM.formatCurrency(best.netLeft, "USD", 0) + "/mo in profit.");
+      }
+
+      [gmvEl, aovEl, marginEl].forEach(function (el) { el.addEventListener("input", calculate); });
+      calculate();
+      SM.renderRelatedTools("related-tools", "best-ecommerce-platform-low-margin");
+    })();
+  </script>
+</body>
+</html>
