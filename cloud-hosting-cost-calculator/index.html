@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Hosting TCO Calculator (Managed WP vs Cloudways vs VPS vs Static Edge) | StackMargin</title>
+  <meta name="description" content="Compare real monthly hosting TCO across Static Edge (Netlify/Cloudflare), Cloudways, Self-Managed VPS, and Managed WordPress as traffic and sites scale.">
+  <link rel="canonical" href="https://stackmargin.netlify.app/cloud-hosting-cost-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cloud Hosting TCO Calculator — StackMargin">
+  <meta property="og:description" content="See true hosting cost including server tiers, bandwidth overages, and DevOps maintenance hours.">
+  <meta property="og:url" content="https://stackmargin.netlify.app/cloud-hosting-cost-calculator/">
+  <meta property="og:site_name" content="StackMargin">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Cloud Hosting TCO Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://stackmargin.netlify.app/cloud-hosting-cost-calculator/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why is Static Edge hosting so much cheaper than Managed WordPress?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Static sites (JAMstack/HTML) require zero PHP workers or database servers, allowing edge hosts like Netlify and Cloudflare Pages to serve hundreds of thousands of visits for $0 to $19/month with near-zero maintenance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What hidden cost makes a cheap $6 VPS more expensive than it looks?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A raw VPS requires manual OS security patching, SSL renewal, backups, and PHP/Nginx tuning. Spending just 2 hours per month on server maintenance at $75/hr adds $150/month in hidden labor TCO."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When does Managed WordPress (Kinsta/WP Engine) overage pricing kick in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most Managed WordPress plans cap monthly visits (e.g., 25k, 100k, or 250k visits) and charge $1 per 1,000 overage visits or force an upgrade to a $115–$290/month tier."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Cloudways cheaper than Managed WordPress for multi-site portfolios?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Cloudways lets you host multiple WordPress or PHP sites on a single managed cloud server without per-visit overage fees, typically saving 40% to 65% for agencies and niche site operators."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Stack<span>Margin</span></a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/">All Calculators</a>
+        <a href="/payment-fee-calculator/">Payment Fees</a>
+        <a href="/ecommerce-profit-margin-calculator/">Ecommerce Margin</a>
+        <a href="/freelance-rate-calculator/">Freelance Rate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span>Cloud Hosting TCO Calculator</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Cloud Hosting TCO Calculator</h1>
+      <p>Compare Managed WordPress, Cloudways, Self-Managed VPS, and Static Edge hosting costs—including bandwidth overages and DevOps maintenance time.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Calculator">
+      <div class="panel">
+        <h2>Traffic &amp; Infrastructure Profile</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="monthly-visits">Monthly Visits / Pageviews</label>
+            <input type="number" id="monthly-visits" value="150000" min="1000" step="10000">
+            <span class="input-hint">Total monthly traffic across hosted sites.</span>
+          </div>
+          <div class="form-group">
+            <label for="bandwidth-gb">Monthly Bandwidth (GB)</label>
+            <input type="number" id="bandwidth-gb" value="250" min="1" step="25">
+            <span class="input-hint">Average ~1.5–2.5 MB per pageview.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="site-count">Production Sites Hosted</label>
+            <input type="number" id="site-count" value="2" min="1" step="1">
+            <span class="input-hint">Number of separate domains/installs.</span>
+          </div>
+          <div class="form-group">
+            <label for="devops-rate">Developer / DevOps Rate ($/hr)</label>
+            <input type="number" id="devops-rate" value="75" min="0" step="5">
+            <span class="input-hint">Used to value VPS server maintenance hours.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>True Monthly Hosting TCO</h2>
+        <div class="metric-grid">
+          <div class="metric-card is-winner">
+            <div class="metric-label">Lowest Monthly TCO</div>
+            <div class="metric-value" id="res-lowest-cost">$0</div>
+            <div class="metric-sub" id="res-lowest-name">Calculating...</div>
+          </div>
+          <div class="metric-card is-warn">
+            <div class="metric-label">Annual Savings</div>
+            <div class="metric-value" id="res-annual-savings">$0</div>
+            <div class="metric-sub" id="res-savings-sub">Highest vs. lowest stack</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Best Cost / 100k Visits</div>
+            <div class="metric-value" id="res-per-100k">$0.00</div>
+            <div class="metric-sub">On lowest-TCO stack</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">VPS Maintenance Value</div>
+            <div class="metric-value" id="res-vps-labor">$0/mo</div>
+            <div class="metric-sub">Assumed 2.0 hrs/mo patching</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comparison-table" aria-label="Hosting Stack TCO Comparison">
+            <thead>
+              <tr>
+                <th>Hosting Stack</th>
+                <th>Server + Overages</th>
+                <th>Maintenance Labor</th>
+                <th>Monthly TCO</th>
+                <th>Annual TCO</th>
+              </tr>
+            </thead>
+            <tbody id="hosting-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div id="monetization-cta"></div>
+
+    <section class="content-section">
+      <h2>Methodology &amp; Hosting TCO Formulas</h2>
+      <div class="formula-box">
+        Total Monthly TCO = Base Plan Cost + Bandwidth / Visit Overages + (Monthly Maintenance Hours * DevOps Rate)
+      </div>
+      <ul>
+        <li><strong>Static Edge (Netlify / Cloudflare):</strong> $0–$19/mo base + $0.15/GB over 100 GB (Netlify Pro); ~0.1 hrs/mo maintenance.</li>
+        <li><strong>Cloudways (Managed Cloud):</strong> Scales by server RAM ($14–$99/mo) with no per-visit limits; ~0.4 hrs/mo maintenance.</li>
+        <li><strong>Managed WordPress (Kinsta / WP Engine):</strong> Tiered by visits &amp; site count ($35–$225+/mo); ~0.2 hrs/mo maintenance.</li>
+        <li><strong>Self-Managed VPS (DigitalOcean / Hetzner):</strong> $12–$48/mo raw droplet + ~2.0 hrs/mo security/OS/backup maintenance.</li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Why is Static Edge hosting so much cheaper than Managed WordPress?</h3>
+          <p>Static sites (JAMstack/HTML) require zero PHP workers or database servers, allowing edge hosts like Netlify and Cloudflare Pages to serve hundreds of thousands of visits for $0 to $19/month with near-zero maintenance.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What hidden cost makes a cheap $6 VPS more expensive than it looks?</h3>
+          <p>A raw VPS requires manual OS security patching, SSL renewal, backups, and PHP/Nginx tuning. Spending just 2 hours per month on server maintenance at $75/hr adds $150/month in hidden labor TCO.</p>
+        </div>
+        <div class="faq-item">
+          <h3>When does Managed WordPress (Kinsta/WP Engine) overage pricing kick in?</h3>
+          <p>Most Managed WordPress plans cap monthly visits (e.g., 25k, 100k, or 250k visits) and charge $1 per 1,000 overage visits or force an upgrade to a $115–$290/month tier.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is Cloudways cheaper than Managed WordPress for multi-site portfolios?</h3>
+          <p>Yes. Cloudways lets you host multiple WordPress or PHP sites on a single managed cloud server without per-visit overage fees, typically saving 40% to 65% for agencies and niche site operators.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-tools"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StackMargin</strong> — Practical financial &amp; SaaS calculators.</div>
+      <div>Includes estimated DevOps/maintenance time in Total Cost of Ownership.</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/core.js"></script>
+  <script>
+    (function () {
+      var SM = window.StackMargin;
+      var visitsEl = document.getElementById("monthly-visits");
+      var bwEl = document.getElementById("bandwidth-gb");
+      var sitesEl = document.getElementById("site-count");
+      var rateEl = document.getElementById("devops-rate");
+
+      var resLowestCost = document.getElementById("res-lowest-cost");
+      var resLowestName = document.getElementById("res-lowest-name");
+      var resAnnualSavings = document.getElementById("res-annual-savings");
+      var resSavingsSub = document.getElementById("res-savings-sub");
+      var resPer100k = document.getElementById("res-per-100k");
+      var resVpsLabor = document.getElementById("res-vps-labor");
+      var tableBody = document.getElementById("hosting-table-body");
+
+      function calculate() {
+        var visits = SM.clampMin(SM.safeNumber(visitsEl.value, 1000), 1000);
+        var bw = SM.clampMin(SM.safeNumber(bwEl.value, 1), 1);
+        var sites = SM.clampMin(SM.safeNumber(sitesEl.value, 1), 1);
+        var rate = SM.clampMin(SM.safeNumber(rateEl.value, 0), 0);
+
+        var staticServer = (sites > 1 || bw > 100 ? 19 : 0) + Math.max(0, bw - 1000) * 0.05;
+        var staticLabor = 0.1 * rate;
+
+        var cloudwaysBase = visits <= 50000 ? 14 : visits <= 200000 ? 28 : visits <= 600000 ? 54 : 99;
+        var cloudwaysServer = cloudwaysBase + Math.max(0, sites - 3) * 4;
+        var cloudwaysLabor = 0.4 * rate;
+
+        var vpsBase = visits <= 100000 ? 12 : visits <= 500000 ? 24 : 48;
+        var vpsLabor = 2.0 * rate;
+
+        var mwpBase = visits <= 25000 ? 35 : visits <= 100000 ? 70 : visits <= 250000 ? 115 : 225;
+        var mwpServer = mwpBase + Math.max(0, sites - 1) * 20;
+        var mwpLabor = 0.2 * rate;
+
+        var results = [
+          { name: "Static Edge (Netlify / CF)", server: staticServer, labor: staticLabor, total: staticServer + staticLabor },
+          { name: "Cloudways (Managed Cloud)", server: cloudwaysServer, labor: cloudwaysLabor, total: cloudwaysServer + cloudwaysLabor },
+          { name: "Self-Managed VPS", server: vpsBase, labor: vpsLabor, total: vpsBase + vpsLabor },
+          { name: "Managed WordPress", server: mwpServer, labor: mwpLabor, total: mwpServer + mwpLabor }
+        ];
+
+        results.sort(function (a, b) {
+          return a.total - b.total;
+        });
+
+        var lowest = results[0];
+        var highest = results[results.length - 1];
+        var annualSavings = Math.max(0, (highest.total - lowest.total) * 12);
+        var per100k = (lowest.total / visits) * 100000;
+
+        resLowestCost.textContent = SM.formatCurrency(lowest.total, "USD", 0);
+        resLowestName.textContent = lowest.name;
+        resAnnualSavings.textContent = SM.formatCurrency(annualSavings, "USD", 0);
+        resSavingsSub.textContent = highest.name.split(" ")[0] + " vs. " + lowest.name.split(" ")[0];
+        resPer100k.textContent = SM.formatCurrency(per100k, "USD", 2);
+        resVpsLabor.textContent = SM.formatCurrency(vpsLabor, "USD", 0) + "/mo";
+
+        tableBody.innerHTML = results
+          .map(function (r, idx) {
+            var isWinner = idx === 0;
+            return (
+              '<tr class="' + (isWinner ? "winner-row" : "") + '">' +
+              "<td>" + r.name + (isWinner ? '<span class="winner-badge">Lowest TCO</span>' : "") + "</td>" +
+              "<td>" + SM.formatCurrency(r.server, "USD", 0) + "</td>" +
+              "<td>" + SM.formatCurrency(r.labor, "USD", 0) + "</td>" +
+              "<td>" + SM.formatCurrency(r.total, "USD", 0) + "</td>" +
+              "<td>" + SM.formatCurrency(r.total * 12, "USD", 0) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        var contextMsg = "At " + SM.formatNumber(visits) + " monthly visits, " + lowest.name + " saves up to " + SM.formatCurrency(annualSavings, "USD", 0) + "/year in total hosting & DevOps cost.";
+        SM.renderMonetization("monetization-cta", "ecommerce-platforms", contextMsg);
+      }
+
+      [visitsEl, bwEl, sitesEl, rateEl].forEach(function (el) {
+        el.addEventListener("input", calculate);
+      });
+
+      calculate();
+      SM.renderRelatedTools("related-tools", "cloud-hosting-cost-calculator");
+    })();
+  </script>
+</body>
+</html>
