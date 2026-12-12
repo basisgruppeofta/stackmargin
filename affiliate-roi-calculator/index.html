@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Influencer &amp; Affiliate Campaign ROI Calculator | StackMargin</title>
+  <meta name="description" content="Calculate net profit, effective CPA, ROAS, and break-even conversion rate for creator sponsorships and affiliate campaigns.">
+  <link rel="canonical" href="https://stackmargin.netlify.app/affiliate-roi-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Influencer &amp; Affiliate Campaign ROI Calculator — StackMargin">
+  <meta property="og:description" content="Model true campaign profit after creator fees, product seeding COGS, affiliate commissions, and order fulfillment.">
+  <meta property="og:url" content="https://stackmargin.netlify.app/affiliate-roi-calculator/">
+  <meta property="og:site_name" content="StackMargin">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Influencer & Affiliate Campaign ROI Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://stackmargin.netlify.app/affiliate-roi-calculator/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you calculate true ROI for an influencer sponsorship?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "True campaign ROI subtracts ALL costs—not just the creator's flat fee, but also seeded product COGS, affiliate commissions, and variable COGS/shipping on generated orders—from gross campaign revenue before dividing by total campaign spend."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a good affiliate commission rate for ecommerce brands?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most D2C brands offer 10% to 20% commission on net sales depending on product gross margin, while high-margin SaaS and digital products often offer 20% to 30% recurring or CPA bounties."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a realistic click-to-order conversion rate for creator traffic?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Warm creator audiences typically convert at 1.5% to 3.5% on dedicated reviews or YouTube integrations, and 0.8% to 2.0% on Instagram Stories or TikTok links."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I know my break-even order count for a flat-fee sponsorship?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Divide the fixed sponsorship + seeding cost by your per-order contribution profit (AOV minus COGS, shipping, and affiliate commission). That gives the exact number of orders needed to break even."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Stack<span>Margin</span></a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/">All Calculators</a>
+        <a href="/payment-fee-calculator/">Payment Fees</a>
+        <a href="/ecommerce-profit-margin-calculator/">Ecommerce Margin</a>
+        <a href="/freelance-rate-calculator/">Freelance Rate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span>Influencer &amp; Affiliate Campaign ROI Calculator</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Influencer &amp; Affiliate Campaign ROI Calculator</h1>
+      <p>Calculate net profit, effective CPA, ROAS, and break-even conversions for creator sponsorships and affiliate partnerships.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Calculator">
+      <div class="panel">
+        <h2>Campaign &amp; Economics Inputs</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="flat-fee">Creator Flat Fee + Seeding ($)</label>
+            <input type="number" id="flat-fee" value="2000" min="0" step="100">
+            <span class="input-hint">Upfront sponsorship fee + gifted product cost.</span>
+          </div>
+          <div class="form-group">
+            <label for="comm-pct">Affiliate Commission (%)</label>
+            <input type="number" id="comm-pct" value="15" min="0" max="60" step="1">
+            <span class="input-hint">Revenue share paid on tracked sales.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="clicks">Expected Link Clicks</label>
+            <input type="number" id="clicks" value="2500" min="1" step="100">
+            <span class="input-hint">Estimated clicks from video/story/post.</span>
+          </div>
+          <div class="form-group">
+            <label for="cvr">Click-to-Order CVR (%)</label>
+            <input type="number" id="cvr" value="2.2" min="0.1" max="30" step="0.1">
+            <span class="input-hint">Typical creator traffic: 1.5%–3.5%.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="aov">Average Order Value ($)</label>
+            <input type="number" id="aov" value="85" min="1" step="5">
+          </div>
+          <div class="form-group">
+            <label for="gross-margin">Product Margin Pre-Marketing (%)</label>
+            <input type="number" id="gross-margin" value="65" min="5" max="95" step="1">
+            <span class="input-hint">Margin after COGS, shipping &amp; card fees.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Campaign Profit &amp; Break-Even</h2>
+        <div class="metric-grid">
+          <div class="metric-card is-winner">
+            <div class="metric-label">Net Campaign Profit</div>
+            <div class="metric-value" id="res-net-profit">$0</div>
+            <div class="metric-sub" id="res-roi-pct">0% Net ROI</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Campaign ROAS</div>
+            <div class="metric-value" id="res-roas">0.00x</div>
+            <div class="metric-sub" id="res-revenue">$0 gross revenue</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Effective CPA</div>
+            <div class="metric-value" id="res-cpa">$0.00</div>
+            <div class="metric-sub" id="res-orders">0 orders generated</div>
+          </div>
+          <div class="metric-card is-warn">
+            <div class="metric-label">Break-Even Orders</div>
+            <div class="metric-value" id="res-be-orders">0</div>
+            <div class="metric-sub" id="res-be-cvr">0.0% break-even CVR</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comparison-table" aria-label="CVR Sensitivity">
+            <thead>
+              <tr>
+                <th>Conversion Scenario</th>
+                <th>Orders</th>
+                <th>Gross Revenue</th>
+                <th>Total Creator Cost</th>
+                <th>Net Profit</th>
+              </tr>
+            </thead>
+            <tbody id="roi-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div id="monetization-cta"></div>
+
+    <section class="content-section">
+      <h2>Methodology &amp; Campaign ROI Formulas</h2>
+      <div class="formula-box">
+        Orders = Clicks * CVR %<br>
+        Contribution Profit / Order = AOV * (Pre-Marketing Margin % - Affiliate Commission %)<br>
+        Net Campaign Profit = (Orders * Contribution Profit / Order) - Flat Sponsorship Fee<br>
+        Break-Even Orders = Flat Sponsorship Fee / Contribution Profit / Order
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>How do you calculate true ROI for an influencer sponsorship?</h3>
+          <p>True campaign ROI subtracts ALL costs—not just the creator's flat fee, but also seeded product COGS, affiliate commissions, and variable COGS/shipping on generated orders—from gross campaign revenue before dividing by total campaign spend.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is a good affiliate commission rate for ecommerce brands?</h3>
+          <p>Most D2C brands offer 10% to 20% commission on net sales depending on product gross margin, while high-margin SaaS and digital products often offer 20% to 30% recurring or CPA bounties.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is a realistic click-to-order conversion rate for creator traffic?</h3>
+          <p>Warm creator audiences typically convert at 1.5% to 3.5% on dedicated reviews or YouTube integrations, and 0.8% to 2.0% on Instagram Stories or TikTok links.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I know my break-even order count for a flat-fee sponsorship?</h3>
+          <p>Divide the fixed sponsorship + seeding cost by your per-order contribution profit (AOV minus COGS, shipping, and affiliate commission). That gives the exact number of orders needed to break even.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-tools"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StackMargin</strong> — Practical financial &amp; SaaS calculators.</div>
+      <div>Model creator deals on net contribution margin, not top-line revenue.</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/core.js"></script>
+  <script>
+    (function () {
+      var SM = window.StackMargin;
+      var feeEl = document.getElementById("flat-fee");
+      var commEl = document.getElementById("comm-pct");
+      var clicksEl = document.getElementById("clicks");
+      var cvrEl = document.getElementById("cvr");
+      var aovEl = document.getElementById("aov");
+      var marginEl = document.getElementById("gross-margin");
+
+      var resNetProfit = document.getElementById("res-net-profit");
+      var resRoiPct = document.getElementById("res-roi-pct");
+      var resRoas = document.getElementById("res-roas");
+      var resRevenue = document.getElementById("res-revenue");
+      var resCpa = document.getElementById("res-cpa");
+      var resOrders = document.getElementById("res-orders");
+      var resBeOrders = document.getElementById("res-be-orders");
+      var resBeCvr = document.getElementById("res-be-cvr");
+      var tableBody = document.getElementById("roi-table-body");
+
+      function sim(flatFee, commPct, clicks, cvrPct, aov, gmPct) {
+        var orders = clicks * (cvrPct / 100);
+        var rev = orders * aov;
+        var commCost = rev * (commPct / 100);
+        var totalCreatorCost = flatFee + commCost;
+        var contribBeforeFee = rev * (gmPct / 100) - commCost;
+        var netProfit = contribBeforeFee - flatFee;
+        return {
+          orders: orders,
+          rev: rev,
+          creatorCost: totalCreatorCost,
+          netProfit: netProfit
+        };
+      }
+
+      function calculate() {
+        var flatFee = SM.clampMin(SM.safeNumber(feeEl.value, 0), 0);
+        var commPct = Math.min(60, SM.clampMin(SM.safeNumber(commEl.value, 0), 0));
+        var clicks = SM.clampMin(SM.safeNumber(clicksEl.value, 1), 1);
+        var cvrPct = Math.min(30, SM.clampMin(SM.safeNumber(cvrEl.value, 0.1), 0.1));
+        var aov = SM.clampMin(SM.safeNumber(aovEl.value, 1), 1);
+        var gmPct = Math.min(95, SM.clampMin(SM.safeNumber(marginEl.value, 5), 5));
+
+        var cur = sim(flatFee, commPct, clicks, cvrPct, aov, gmPct);
+        var roas = cur.creatorCost > 0 ? cur.rev / cur.creatorCost : 0;
+        var roiPct = cur.creatorCost > 0 ? (cur.netProfit / cur.creatorCost) * 100 : 0;
+        var cpa = cur.orders > 0 ? cur.creatorCost / cur.orders : 0;
+
+        var contribPerOrder = aov * ((gmPct - commPct) / 100);
+        var beOrders = contribPerOrder > 0 ? Math.ceil(flatFee / contribPerOrder) : 0;
+        var beCvr = (beOrders / clicks) * 100;
+
+        resNetProfit.textContent = SM.formatCurrency(cur.netProfit, "USD", 0);
+        resRoiPct.textContent = SM.formatPercent(roiPct, 0) + " Net ROI";
+        resRoas.textContent = roas.toFixed(2) + "x";
+        resRevenue.textContent = SM.formatCurrency(cur.rev, "USD", 0) + " gross revenue";
+        resCpa.textContent = SM.formatCurrency(cpa, "USD", 2);
+        resOrders.textContent = Math.round(cur.orders) + " orders generated";
+        resBeOrders.textContent = SM.formatNumber(beOrders);
+        resBeCvr.textContent = SM.formatPercent(beCvr, 2) + " break-even CVR";
+
+        var scenarios = [
+          { label: "Conservative (" + (cvrPct * 0.6).toFixed(1) + "% CVR)", cvr: cvrPct * 0.6, isBase: false },
+          { label: "Expected (" + cvrPct.toFixed(1) + "% CVR)", cvr: cvrPct, isBase: true },
+          { label: "Outperform (" + (cvrPct * 1.5).toFixed(1) + "% CVR)", cvr: cvrPct * 1.5, isBase: false }
+        ];
+
+        tableBody.innerHTML = scenarios
+          .map(function (s) {
+            var d = sim(flatFee, commPct, clicks, s.cvr, aov, gmPct);
+            return (
+              '<tr class="' + (s.isBase ? "winner-row" : "") + '">' +
+              "<td>" + s.label + (s.isBase ? '<span class="winner-badge">Base</span>' : "") + "</td>" +
+              "<td>" + Math.round(d.orders) + "</td>" +
+              "<td>" + SM.formatCurrency(d.rev, "USD", 0) + "</td>" +
+              "<td>" + SM.formatCurrency(d.creatorCost, "USD", 0) + "</td>" +
+              "<td>" + SM.formatCurrency(d.netProfit, "USD", 0) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        var contextMsg = "This campaign needs " + beOrders + " orders (" + SM.formatPercent(beCvr, 2) + " CVR) to break even. Track creator ROI cleanly on your store.";
+        SM.renderMonetization("monetization-cta", "ecommerce-platforms", contextMsg);
+      }
+
+      [feeEl, commEl, clicksEl, cvrEl, aovEl, marginEl].forEach(function (el) {
+        el.addEventListener("input", calculate);
+      });
+
+      calculate();
+      SM.renderRelatedTools("related-tools", "affiliate-roi-calculator");
+    })();
+  </script>
+</body>
+</html>
