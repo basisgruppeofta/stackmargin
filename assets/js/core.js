@@ -1,0 +1,236 @@
+(function () {
+  "use strict";
+
+  const TOOLS_REGISTRY = [
+    {
+      slug: "payment-fee-calculator",
+      url: "/payment-fee-calculator/",
+      title: "Payment Processing Fee Calculator",
+      category: "Payments & FX",
+      description:
+        "Compare Stripe, PayPal, Square, Helcim, and Wise Business fees by average order value, monthly volume, and international share."
+    },
+    {
+      slug: "ecommerce-profit-margin-calculator",
+      url: "/ecommerce-profit-margin-calculator/",
+      title: "Ecommerce Profit Margin & Break-Even ROAS Calculator",
+      category: "Ecommerce",
+      description:
+        "Calculate true net margin, unit contribution profit, and break-even ROAS after COGS, shipping, ad spend, and gateway fees."
+    },
+    {
+      slug: "freelance-rate-calculator",
+      url: "/freelance-rate-calculator/",
+      title: "Freelance Hourly Rate & Retainer Calculator",
+      category: "Freelance & Agency",
+      description:
+        "Convert your target annual take-home income into an exact hourly rate, day rate, and monthly retainer after taxes and unbilled time."
+    },
+    {
+      slug: "international-wire-fee-calculator",
+      url: "/international-wire-fee-calculator/",
+      title: "International Wire & FX Fee Calculator",
+      category: "Payments & FX",
+      description:
+        "Compare hidden bank FX markups and SWIFT wire fees against Wise Business, Payoneer, and PayPal on cross-border invoices."
+    },
+    {
+      slug: "shopify-cost-calculator",
+      url: "/shopify-cost-calculator/",
+      title: "Shopify Real Cost Calculator",
+      category: "Ecommerce",
+      description:
+        "Model true monthly Shopify TCO across Basic, Grow, Advanced, and Plus plans including app stack and gateway fees."
+    }
+  ];
+
+  function safeNumber(value, fallback) {
+    if (fallback === undefined) fallback = 0;
+    const num = typeof value === "number" ? value : parseFloat(String(value).replace(/,/g, ""));
+    return Number.isFinite(num) ? num : fallback;
+  }
+
+  function clampMin(value, min) {
+    if (min === undefined) min = 0;
+    return value < min ? min : value;
+  }
+
+  function formatCurrency(value, currency, decimals) {
+    if (!currency) currency = "USD";
+    if (decimals === undefined) decimals = 2;
+    const num = safeNumber(value, 0);
+    try {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: currency,
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(num);
+    } catch (e) {
+      return "$" + num.toFixed(decimals);
+    }
+  }
+
+  function formatPercent(value, decimals) {
+    if (decimals === undefined) decimals = 1;
+    return safeNumber(value, 0).toFixed(decimals) + "%";
+  }
+
+  function formatNumber(value, decimals) {
+    if (decimals === undefined) decimals = 0;
+    return new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    }).format(safeNumber(value, 0));
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  let cachedConfig = null;
+
+  async function loadMonetizationConfig() {
+    if (cachedConfig) return cachedConfig;
+    try {
+      const response = await fetch("/config/monetization.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("Config fetch failed");
+      cachedConfig = await response.json();
+      return cachedConfig;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  async function renderMonetization(containerId, categoryKey, contextText) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const config = await loadMonetizationConfig();
+    if (!config || !config.categories || !config.categories[categoryKey]) {
+      return;
+    }
+
+    const category = config.categories[categoryKey];
+    const disclosure = (config.site && config.site.disclosureText) || "";
+    const offers = Array.isArray(category.offers) ? category.offers : [];
+
+    const contextBanner = contextText
+      ? '<div class="cta-context-banner">' + escapeHtml(contextText) + "</div>"
+      : "";
+
+    const cardsHtml = offers
+      .map(function (offer) {
+        const winnerClass = offer.isWinner ? " is-winner" : "";
+        const btnClass = offer.isWinner ? "btn-primary" : "btn-secondary";
+        return (
+          '<article class="cta-card' +
+          winnerClass +
+          '">' +
+          "<div>" +
+          '<span class="cta-badge">' +
+          escapeHtml(offer.badge || "Recommended") +
+          "</span>" +
+          "<h3>" +
+          escapeHtml(offer.name) +
+          "</h3>" +
+          "<p>" +
+          escapeHtml(offer.tagline) +
+          "</p>" +
+          '<div class="cta-meta"><strong>Pricing:</strong> ' +
+          escapeHtml(offer.pricingSummary) +
+          "</div>" +
+          '<div class="cta-meta"><strong>Best for:</strong> ' +
+          escapeHtml(offer.bestFor) +
+          "</div>" +
+          "</div>" +
+          '<a class="' +
+          btnClass +
+          '" href="' +
+          escapeHtml(offer.url) +
+          '" target="_blank" rel="' +
+          escapeHtml(offer.rel || "sponsored noopener noreferrer") +
+          '">' +
+          escapeHtml(offer.ctaLabel || "Learn More") +
+          "</a>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    container.innerHTML =
+      '<section class="cta-section" aria-label="Recommended Providers">' +
+      '<div class="cta-header">' +
+      "<h2>" +
+      escapeHtml(category.ctaHeading || "Recommended Tools") +
+      "</h2>" +
+      "<p>" +
+      escapeHtml(category.ctaSubheading || "") +
+      "</p>" +
+      "</div>" +
+      contextBanner +
+      '<div class="cta-grid">' +
+      cardsHtml +
+      "</div>" +
+      (disclosure ? '<p class="disclosure-note">' + escapeHtml(disclosure) + "</p>" : "") +
+      "</section>";
+  }
+
+  function renderRelatedTools(containerId, currentSlug) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const others = TOOLS_REGISTRY.filter(function (tool) {
+      return tool.slug !== currentSlug;
+    });
+
+    if (!others.length) return;
+
+    const cards = others
+      .map(function (tool) {
+        return (
+          '<article class="tool-card">' +
+          "<div>" +
+          '<span class="tool-tag">' +
+          escapeHtml(tool.category) +
+          "</span>" +
+          "<h3>" +
+          escapeHtml(tool.title) +
+          "</h3>" +
+          "<p>" +
+          escapeHtml(tool.description) +
+          "</p>" +
+          "</div>" +
+          '<a class="tool-link" href="' +
+          escapeHtml(tool.url) +
+          '">Open Calculator</a>' +
+          "</article>"
+        );
+      })
+      .join("");
+
+    container.innerHTML =
+      '<section class="related-section">' +
+      "<h2>Related Financial &amp; SaaS Calculators</h2>" +
+      '<div class="tool-grid">' +
+      cards +
+      "</div>" +
+      "</section>";
+  }
+
+  window.StackMargin = {
+    TOOLS_REGISTRY: TOOLS_REGISTRY,
+    safeNumber: safeNumber,
+    clampMin: clampMin,
+    formatCurrency: formatCurrency,
+    formatPercent: formatPercent,
+    formatNumber: formatNumber,
+    renderMonetization: renderMonetization,
+    renderRelatedTools: renderRelatedTools
+  };
+})();
