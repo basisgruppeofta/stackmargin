@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecommerce Profit Margin &amp; Break-Even ROAS Calculator | StackMargin</title>
+  <meta name="description" content="Calculate true ecommerce net profit per order, contribution margin, break-even ROAS, and max CPA after COGS, shipping, payment fees, and refund rates.">
+  <link rel="canonical" href="https://stackmargin.netlify.app/ecommerce-profit-margin-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ecommerce Profit Margin &amp; Break-Even ROAS Calculator — StackMargin">
+  <meta property="og:description" content="Know your exact break-even ROAS and net profit per order before scaling Meta, Google, or TikTok ads.">
+  <meta property="og:url" content="https://stackmargin.netlify.app/ecommerce-profit-margin-calculator/">
+  <meta property="og:site_name" content="StackMargin">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Ecommerce Profit Margin & Break-Even ROAS Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://stackmargin.netlify.app/ecommerce-profit-margin-calculator/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Break-Even ROAS and how is it calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Break-Even ROAS (Return on Ad Spend) is the minimum ad return needed so that an order generates $0 net profit and $0 loss. It equals Selling Price divided by Pre-Ad Contribution Profit (Selling Price minus COGS, shipping, payment fees, and expected refund allowance)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a healthy net profit margin for an ecommerce store?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "After paid acquisition, most healthy D2C brands target a 15% to 25% net contribution margin on first orders, or break-even on first orders when repeat purchase LTV is strong."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why should I include refund rate in unit economics?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Even a 5% return rate directly reduces effective revenue per order while payment processors often keep the original processing fee, and outbound shipping is rarely recovered."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I lower my break-even ROAS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can lower break-even ROAS by increasing average order value (bundles or upsells), negotiating lower landed COGS and shipping rates, or reducing payment processing and platform transaction fees."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Stack<span>Margin</span></a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/">All Calculators</a>
+        <a href="/payment-fee-calculator/">Payment Fees</a>
+        <a href="/ecommerce-profit-margin-calculator/" aria-current="page">Ecommerce Margin</a>
+        <a href="/freelance-rate-calculator/">Freelance Rate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span>Ecommerce Profit Margin &amp; Break-Even ROAS Calculator</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Ecommerce Profit Margin &amp; Break-Even ROAS Calculator</h1>
+      <p>Model your exact unit economics, break-even Return on Ad Spend (ROAS), and maximum allowable CPA before scaling paid campaigns.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Calculator">
+      <div class="panel">
+        <h2>Order Unit Economics</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="sell-price">Selling Price ($)</label>
+            <input type="number" id="sell-price" value="65" min="0" step="0.5">
+          </div>
+          <div class="form-group">
+            <label for="cogs">Landed COGS ($)</label>
+            <input type="number" id="cogs" value="18" min="0" step="0.5">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="shipping">Shipping &amp; Packaging ($)</label>
+            <input type="number" id="shipping" value="7.5" min="0" step="0.25">
+          </div>
+          <div class="form-group">
+            <label for="refund-rate">Est. Refund Rate (%)</label>
+            <input type="number" id="refund-rate" value="4" min="0" max="100" step="0.5">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fee-pct">Payment Fee (%)</label>
+            <input type="number" id="fee-pct" value="2.9" min="0" max="20" step="0.1">
+          </div>
+          <div class="form-group">
+            <label for="fee-fixed">Fixed Fee per Order ($)</label>
+            <input type="number" id="fee-fixed" value="0.30" min="0" step="0.05">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="ad-cpa">Target Ad Spend per Order / CPA ($)</label>
+          <input type="number" id="ad-cpa" value="20" min="0" step="0.5">
+          <span class="input-hint">Your average cost to acquire one purchase on Meta, Google, or TikTok.</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Profit &amp; ROAS Thresholds</h2>
+        <div class="metric-grid">
+          <div class="metric-card" id="card-net-profit">
+            <div class="metric-label">Net Profit / Order</div>
+            <div class="metric-value" id="res-net-profit">$0.00</div>
+            <div class="metric-sub" id="res-net-margin">0.0% net margin</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Break-Even ROAS</div>
+            <div class="metric-value" id="res-be-roas">0.00x</div>
+            <div class="metric-sub" id="res-max-cpa">Max CPA: $0.00</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Pre-Ad Contribution</div>
+            <div class="metric-value" id="res-contrib">$0.00</div>
+            <div class="metric-sub" id="res-contrib-pct">0.0% gross margin</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Your Current ROAS</div>
+            <div class="metric-value" id="res-curr-roas">0.00x</div>
+            <div class="metric-sub" id="res-roas-status">At current CPA</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comparison-table" aria-label="Per-Order Cost Breakdown">
+            <thead>
+              <tr>
+                <th>Line Item</th>
+                <th>Amount / Order</th>
+                <th>% of Price</th>
+              </tr>
+            </thead>
+            <tbody id="breakdown-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div id="monetization-cta"></div>
+
+    <section class="content-section">
+      <h2>Formulas &amp; Methodology</h2>
+      <div class="formula-box">
+        Gateway Fee = (Selling Price * Fee %) + Fixed Fee<br>
+        Refund Allowance = Selling Price * Refund Rate %<br>
+        Pre-Ad Contribution = Selling Price - COGS - Shipping - Gateway Fee - Refund Allowance<br>
+        Break-Even ROAS = Selling Price / Pre-Ad Contribution<br>
+        Net Profit = Pre-Ad Contribution - Ad CPA
+      </div>
+      <p>Keep in mind that fixed monthly costs (ecommerce platform subscription, apps, payroll, and software) must be covered by your total monthly net contribution across all orders.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>What is Break-Even ROAS and how is it calculated?</h3>
+          <p>Break-Even ROAS (Return on Ad Spend) is the minimum ad return needed so that an order generates $0 net profit and $0 loss. It equals Selling Price divided by Pre-Ad Contribution Profit (Selling Price minus COGS, shipping, payment fees, and expected refund allowance).</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is a healthy net profit margin for an ecommerce store?</h3>
+          <p>After paid acquisition, most healthy D2C brands target a 15% to 25% net contribution margin on first orders, or break-even on first orders when repeat purchase LTV is strong.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why should I include refund rate in unit economics?</h3>
+          <p>Even a 5% return rate directly reduces effective revenue per order while payment processors often keep the original processing fee, and outbound shipping is rarely recovered.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How can I lower my break-even ROAS?</h3>
+          <p>You can lower break-even ROAS by increasing average order value (bundles or upsells), negotiating lower landed COGS and shipping rates, or reducing payment processing and platform transaction fees.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-tools"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StackMargin</strong> — Practical financial &amp; SaaS calculators.</div>
+      <div>Calculations are estimates for unit-economics planning.</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/core.js"></script>
+  <script>
+    (function () {
+      var SM = window.StackMargin;
+      var priceEl = document.getElementById("sell-price");
+      var cogsEl = document.getElementById("cogs");
+      var shipEl = document.getElementById("shipping");
+      var refundEl = document.getElementById("refund-rate");
+      var feePctEl = document.getElementById("fee-pct");
+      var feeFixEl = document.getElementById("fee-fixed");
+      var cpaEl = document.getElementById("ad-cpa");
+
+      var cardNet = document.getElementById("card-net-profit");
+      var resNetProfit = document.getElementById("res-net-profit");
+      var resNetMargin = document.getElementById("res-net-margin");
+      var resBeRoas = document.getElementById("res-be-roas");
+      var resMaxCpa = document.getElementById("res-max-cpa");
+      var resContrib = document.getElementById("res-contrib");
+      var resContribPct = document.getElementById("res-contrib-pct");
+      var resCurrRoas = document.getElementById("res-curr-roas");
+      var resRoasStatus = document.getElementById("res-roas-status");
+      var breakdownBody = document.getElementById("breakdown-body");
+
+      function calculate() {
+        var price = SM.clampMin(SM.safeNumber(priceEl.value, 0), 0);
+        var cogs = SM.clampMin(SM.safeNumber(cogsEl.value, 0), 0);
+        var ship = SM.clampMin(SM.safeNumber(shipEl.value, 0), 0);
+        var refundPct = Math.min(100, SM.clampMin(SM.safeNumber(refundEl.value, 0), 0)) / 100;
+        var feePct = SM.clampMin(SM.safeNumber(feePctEl.value, 0), 0) / 100;
+        var feeFix = SM.clampMin(SM.safeNumber(feeFixEl.value, 0), 0);
+        var cpa = SM.clampMin(SM.safeNumber(cpaEl.value, 0), 0);
+
+        var gatewayFee = price > 0 ? (price * feePct) + feeFix : 0;
+        var refundAllow = price * refundPct;
+        var preAdContrib = price - cogs - ship - gatewayFee - refundAllow;
+        var netProfit = preAdContrib - cpa;
+
+        var contribPct = price > 0 ? (preAdContrib / price) * 100 : 0;
+        var netMarginPct = price > 0 ? (netProfit / price) * 100 : 0;
+
+        var beRoasText = preAdContrib > 0 ? (price / preAdContrib).toFixed(2) + "x" : "N/A";
+        var currRoasText = cpa > 0 && price > 0 ? (price / cpa).toFixed(2) + "x" : "N/A";
+
+        resNetProfit.textContent = SM.formatCurrency(netProfit);
+        resNetMargin.textContent = SM.formatPercent(netMarginPct, 1) + " net margin";
+        cardNet.className = "metric-card " + (netProfit > 0 ? "is-winner" : "is-warn");
+
+        resBeRoas.textContent = beRoasText;
+        resMaxCpa.textContent = "Max CPA: " + SM.formatCurrency(Math.max(0, preAdContrib));
+        resContrib.textContent = SM.formatCurrency(preAdContrib);
+        resContribPct.textContent = SM.formatPercent(contribPct, 1) + " pre-ad margin";
+        resCurrRoas.textContent = currRoasText;
+        resRoasStatus.textContent = netProfit >= 0 ? "Profitable at current CPA" : "Unprofitable at current CPA";
+
+        var rows = [
+          { label: "Selling Price (Gross)", val: price },
+          { label: "Landed COGS", val: -cogs },
+          { label: "Shipping & Packaging", val: -ship },
+          { label: "Payment Gateway Fee", val: -gatewayFee },
+          { label: "Refund Allowance", val: -refundAllow },
+          { label: "Ad Spend (CPA)", val: -cpa },
+          { label: "Net Profit per Order", val: netProfit, highlight: true }
+        ];
+
+        breakdownBody.innerHTML = rows
+          .map(function (r) {
+            var pct = price > 0 ? (r.val / price) * 100 : 0;
+            return (
+              '<tr class="' + (r.highlight ? "winner-row" : "") + '">' +
+              "<td>" + (r.highlight ? "<strong>" + r.label + "</strong>" : r.label) + "</td>" +
+              "<td>" + (r.highlight ? "<strong>" + SM.formatCurrency(r.val) + "</strong>" : SM.formatCurrency(r.val)) + "</td>" +
+              "<td>" + SM.formatPercent(pct, 1) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        var contextMsg = preAdContrib > 0
+          ? "Your break-even ROAS is " + beRoasText + " (max CPA " + SM.formatCurrency(preAdContrib) + "). Protecting checkout conversion and reducing fixed overhead directly increases net profit."
+          : "Your current unit costs exceed your selling price before ad spend. Review COGS, shipping, or pricing.";
+
+        SM.renderMonetization("monetization-cta", "ecommerce-platforms", contextMsg);
+      }
+
+      [priceEl, cogsEl, shipEl, refundEl, feePctEl, feeFixEl, cpaEl].forEach(function (el) {
+        el.addEventListener("input", calculate);
+      });
+
+      calculate();
+      SM.renderRelatedTools("related-tools", "ecommerce-profit-margin-calculator");
+    })();
+  </script>
+</body>
+</html>
