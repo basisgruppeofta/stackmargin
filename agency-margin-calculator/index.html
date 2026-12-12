@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agency Project Margin &amp; Utilization Calculator | StackMargin</title>
+  <meta name="description" content="Calculate agency gross margin per client project, effective hourly rate, break-even hours, and the profit impact of 20%–35% scope creep.">
+  <link rel="canonical" href="https://stackmargin.netlify.app/agency-margin-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Agency Project Margin &amp; Utilization Calculator — StackMargin">
+  <meta property="og:description" content="Price client retainers and fixed-fee projects accurately after labor cost, contractor spend, and scope creep.">
+  <meta property="og:url" content="https://stackmargin.netlify.app/agency-margin-calculator/">
+  <meta property="og:site_name" content="StackMargin">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Agency Project Margin & Utilization Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://stackmargin.netlify.app/agency-margin-calculator/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a healthy gross margin for a digital or creative agency?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "High-performing agencies target 50% to 65% gross margin per project (after direct labor and freelancer/contractor costs) so that 20%–30% operating overhead still leaves a 20%+ net profit margin."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does scope creep affect agency project profitability?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On a fixed-fee $12,000 project with 80 estimated hours, just 20% unbilled scope creep (16 extra hours) directly eats into your gross profit and drops your effective hourly rate by 17%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is Effective Hourly Rate (EHR) in an agency?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Effective Hourly Rate (also called Average Billable Rate) is Net Project Revenue divided by Actual Hours Worked. Tracking EHR across projects quickly reveals which clients are underpriced."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you price a project to hit a target gross margin?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Divide your total direct delivery cost (Internal Labor Cost + Contractor/Pass-through Costs) by (1 - Target Margin %). For example, $5,000 in delivery cost at a 60% target margin requires a $12,500 quote."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Stack<span>Margin</span></a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/">All Calculators</a>
+        <a href="/payment-fee-calculator/">Payment Fees</a>
+        <a href="/ecommerce-profit-margin-calculator/">Ecommerce Margin</a>
+        <a href="/freelance-rate-calculator/">Freelance Rate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span>Agency Project Margin &amp; Utilization Calculator</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Agency Project Margin &amp; Utilization Calculator</h1>
+      <p>Calculate gross margin per client project, effective hourly rate (EHR), break-even hours, and how scope creep impacts your agency profit.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Calculator">
+      <div class="panel">
+        <h2>Project Scope &amp; Delivery Costs</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="project-fee">Client Project Fee ($)</label>
+            <input type="number" id="project-fee" value="12000" min="0" step="250">
+            <span class="input-hint">Fixed project price or monthly retainer fee.</span>
+          </div>
+          <div class="form-group">
+            <label for="est-hours">Estimated Delivery Hours</label>
+            <input type="number" id="est-hours" value="80" min="1" step="5">
+            <span class="input-hint">Total internal team hours budgeted.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hourly-cost">Loaded Team Cost / Hour ($)</label>
+            <input type="number" id="hourly-cost" value="48" min="0" step="2">
+            <span class="input-hint">Blended salary + payroll tax + benefits per hour.</span>
+          </div>
+          <div class="form-group">
+            <label for="direct-costs">Contractor &amp; Direct Costs ($)</label>
+            <input type="number" id="direct-costs" value="1200" min="0" step="100">
+            <span class="input-hint">Freelancers, stock assets, or project-specific tools.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="target-margin">Target Agency Gross Margin (%)</label>
+          <input type="number" id="target-margin" value="55" min="10" max="90" step="1">
+          <span class="input-hint">Benchmark for healthy agencies: 50%–65%.</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Project Profitability Breakdown</h2>
+        <div class="metric-grid">
+          <div class="metric-card is-winner">
+            <div class="metric-label">Project Gross Margin</div>
+            <div class="metric-value" id="res-margin">0.0%</div>
+            <div class="metric-sub" id="res-margin-status">Calculating...</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Gross Profit</div>
+            <div class="metric-value" id="res-gross-profit">$0</div>
+            <div class="metric-sub" id="res-delivery-cost">$0 total delivery cost</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Effective Hourly Rate</div>
+            <div class="metric-value" id="res-ehr">$0/hr</div>
+            <div class="metric-sub" id="res-breakeven-hrs">Break-even: 0 hrs</div>
+          </div>
+          <div class="metric-card is-warn">
+            <div class="metric-label">Recommended Quote</div>
+            <div class="metric-value" id="res-rec-quote">$0</div>
+            <div class="metric-sub" id="res-rec-sub">To hit target margin</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comparison-table" aria-label="Scope Creep Impact">
+            <thead>
+              <tr>
+                <th>Scope Scenario</th>
+                <th>Hours</th>
+                <th>Delivery Cost</th>
+                <th>Gross Profit</th>
+                <th>Gross Margin</th>
+              </tr>
+            </thead>
+            <tbody id="agency-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div id="monetization-cta"></div>
+
+    <section class="content-section">
+      <h2>Methodology &amp; Agency Margin Formulas</h2>
+      <div class="formula-box">
+        Total Delivery Cost = (Delivery Hours * Loaded Hourly Cost) + Contractor &amp; Direct Costs<br>
+        Gross Profit = Client Project Fee - Total Delivery Cost<br>
+        Gross Margin % = (Gross Profit / Client Project Fee) * 100<br>
+        Recommended Quote = Total Delivery Cost / (1 - Target Margin %)
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>What is a healthy gross margin for a digital or creative agency?</h3>
+          <p>High-performing agencies target 50% to 65% gross margin per project (after direct labor and freelancer/contractor costs) so that 20%–30% operating overhead still leaves a 20%+ net profit margin.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does scope creep affect agency project profitability?</h3>
+          <p>On a fixed-fee $12,000 project with 80 estimated hours, just 20% unbilled scope creep (16 extra hours) directly eats into your gross profit and drops your effective hourly rate by 17%.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is Effective Hourly Rate (EHR) in an agency?</h3>
+          <p>Effective Hourly Rate (also called Average Billable Rate) is Net Project Revenue divided by Actual Hours Worked. Tracking EHR across projects quickly reveals which clients are underpriced.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do you price a project to hit a target gross margin?</h3>
+          <p>Divide your total direct delivery cost (Internal Labor Cost + Contractor/Pass-through Costs) by (1 - Target Margin %). For example, $5,000 in delivery cost at a 60% target margin requires a $12,500 quote.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-tools"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StackMargin</strong> — Practical financial &amp; SaaS calculators.</div>
+      <div>Track actual hours per project to protect agency gross margin.</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/core.js"></script>
+  <script>
+    (function () {
+      var SM = window.StackMargin;
+      var feeEl = document.getElementById("project-fee");
+      var hoursEl = document.getElementById("est-hours");
+      var costEl = document.getElementById("hourly-cost");
+      var directEl = document.getElementById("direct-costs");
+      var targetEl = document.getElementById("target-margin");
+
+      var resMargin = document.getElementById("res-margin");
+      var resMarginStatus = document.getElementById("res-margin-status");
+      var resGrossProfit = document.getElementById("res-gross-profit");
+      var resDeliveryCost = document.getElementById("res-delivery-cost");
+      var resEhr = document.getElementById("res-ehr");
+      var resBreakevenHrs = document.getElementById("res-breakeven-hrs");
+      var resRecQuote = document.getElementById("res-rec-quote");
+      var resRecSub = document.getElementById("res-rec-sub");
+      var tableBody = document.getElementById("agency-table-body");
+
+      function calcScenario(fee, hours, hourlyCost, directCost) {
+        var delivery = (hours * hourlyCost) + directCost;
+        var profit = fee - delivery;
+        var margin = fee > 0 ? (profit / fee) * 100 : 0;
+        return {
+          hours: hours,
+          delivery: delivery,
+          profit: profit,
+          margin: margin
+        };
+      }
+
+      function calculate() {
+        var fee = SM.clampMin(SM.safeNumber(feeEl.value, 0), 0);
+        var hours = SM.clampMin(SM.safeNumber(hoursEl.value, 1), 1);
+        var hourlyCost = SM.clampMin(SM.safeNumber(costEl.value, 0), 0);
+        var direct = SM.clampMin(SM.safeNumber(directEl.value, 0), 0);
+        var targetPct = Math.min(90, SM.clampMin(SM.safeNumber(targetEl.value, 10), 10)) / 100;
+
+        var base = calcScenario(fee, hours, hourlyCost, direct);
+        var creep20 = calcScenario(fee, Math.round(hours * 1.2), hourlyCost, direct);
+        var creep35 = calcScenario(fee, Math.round(hours * 1.35), hourlyCost, direct);
+
+        var ehr = (fee - direct) / hours;
+        var breakevenHrs = hourlyCost > 0 ? Math.max(0, (fee - direct) / hourlyCost) : 0;
+        var recQuote = base.delivery / (1 - targetPct);
+
+        resMargin.textContent = SM.formatPercent(base.margin, 1);
+        resMarginStatus.textContent = base.margin >= targetPct * 100 ? "Meets target margin" : "Below " + Math.round(targetPct * 100) + "% target";
+        resGrossProfit.textContent = SM.formatCurrency(base.profit, "USD", 0);
+        resDeliveryCost.textContent = SM.formatCurrency(base.delivery, "USD", 0) + " delivery cost";
+        resEhr.textContent = SM.formatCurrency(ehr, "USD", 0) + "/hr";
+        resBreakevenHrs.textContent = "Break-even: " + Math.round(breakevenHrs) + " hrs";
+        resRecQuote.textContent = SM.formatCurrency(recQuote, "USD", 0);
+        resRecSub.textContent = "For " + Math.round(targetPct * 100) + "% gross margin";
+
+        var rows = [
+          { name: "On-Budget Scope", data: base, isBest: true },
+          { name: "+20% Scope Creep", data: creep20, isBest: false },
+          { name: "+35% Scope Creep", data: creep35, isBest: false }
+        ];
+
+        tableBody.innerHTML = rows
+          .map(function (r) {
+            return (
+              '<tr class="' + (r.isBest ? "winner-row" : "") + '">' +
+              "<td>" + r.name + (r.isBest ? '<span class="winner-badge">Baseline</span>' : "") + "</td>" +
+              "<td>" + SM.formatNumber(r.data.hours) + " hrs</td>" +
+              "<td>" + SM.formatCurrency(r.data.delivery, "USD", 0) + "</td>" +
+              "<td>" + SM.formatCurrency(r.data.profit, "USD", 0) + "</td>" +
+              "<td>" + SM.formatPercent(r.data.margin, 1) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        var contextMsg = "At " + SM.formatPercent(base.margin, 1) + " gross margin, tracking project hours and recurring retainers protects your agency profit.";
+        SM.renderMonetization("monetization-cta", "freelance-accounting", contextMsg);
+      }
+
+      [feeEl, hoursEl, costEl, directEl, targetEl].forEach(function (el) {
+        el.addEventListener("input", calculate);
+      });
+
+      calculate();
+      SM.renderRelatedTools("related-tools", "agency-margin-calculator");
+    })();
+  </script>
+</body>
+</html>
