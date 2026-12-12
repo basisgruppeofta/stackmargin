@@ -121,6 +121,22 @@
       category: "SaaS & Email",
       description:
         "Price newsletter and podcast ad slots using audience reach, open rates, CTR, and B2B/B2C CPM benchmarks."
+    },
+    {
+      slug: "best-payment-processor-high-ticket",
+      url: "/best-payment-processor-high-ticket/",
+      title: "Best Payment Processor for High-Ticket Invoices ($2,000+)",
+      category: "Payments & FX",
+      description:
+        "Compare Wise Business, Stripe ACH, Helcim, Stripe Cards, and PayPal on $2,000 to $25,000+ B2B invoices."
+    },
+    {
+      slug: "best-business-bank-freelancers",
+      url: "/best-business-bank-freelancers/",
+      title: "Best Business Bank for International Freelancers",
+      category: "Payments & FX",
+      description:
+        "Compare Wise Business, Mercury, Payoneer, and traditional banks on multi-currency receiving and FX spreads."
     }
   ];
 
