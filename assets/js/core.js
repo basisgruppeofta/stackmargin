@@ -89,6 +89,38 @@
       category: "SaaS & Email",
       description:
         "Compare Managed WordPress, Cloudways, VPS, and static edge hosting costs including DevOps maintenance hours."
+    },
+    {
+      slug: "vat-reverse-margin-calculator",
+      url: "/vat-reverse-margin-calculator/",
+      title: "VAT & Sales Tax Reverse Margin Calculator",
+      category: "Ecommerce",
+      description:
+        "Strip VAT or GST out of tax-inclusive retail prices to find true net revenue, tax liability, and wholesale margin."
+    },
+    {
+      slug: "affiliate-roi-calculator",
+      url: "/affiliate-roi-calculator/",
+      title: "Influencer & Affiliate Campaign ROI Calculator",
+      category: "Ecommerce",
+      description:
+        "Calculate net profit, effective CPA, ROAS, and break-even conversion rate for creator sponsorships."
+    },
+    {
+      slug: "contractor-vs-employee-calculator",
+      url: "/contractor-vs-employee-calculator/",
+      title: "Contractor vs. Full-Time Employee Cost Calculator",
+      category: "Freelance & Agency",
+      description:
+        "Compare loaded salaried employment cost (taxes, benefits, PTO, overhead) against independent contractor rates."
+    },
+    {
+      slug: "sponsorship-cpm-calculator",
+      url: "/sponsorship-cpm-calculator/",
+      title: "Newsletter & Podcast Sponsorship CPM Calculator",
+      category: "SaaS & Email",
+      description:
+        "Price newsletter and podcast ad slots using audience reach, open rates, CTR, and B2B/B2C CPM benchmarks."
     }
   ];
 
