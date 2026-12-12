@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StackMargin — Business, SaaS &amp; Ecommerce Cost Calculators</title>
+  <meta name="description" content="Free, instant calculators for payment processing fees, ecommerce profit margins, break-even ROAS, and freelance hourly rates. Transparent formulas and live provider comparisons.">
+  <link rel="canonical" href="https://stackmargin.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="StackMargin — Business, SaaS &amp; Ecommerce Cost Calculators">
+  <meta property="og:description" content="Compare real business costs, payment fees, store margins, and freelance rates with instant, transparent calculators.">
+  <meta property="og:url" content="https://stackmargin.netlify.app/">
+  <meta property="og:site_name" content="StackMargin">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "StackMargin",
+    "url": "https://stackmargin.netlify.app/",
+    "description": "Free interactive cost, fee, profit margin, and ROI calculators for ecommerce founders, freelancers, and SaaS operators."
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Stack<span>Margin</span></a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/" aria-current="page">All Calculators</a>
+        <a href="/payment-fee-calculator/">Payment Fees</a>
+        <a href="/ecommerce-profit-margin-calculator/">Ecommerce Margin</a>
+        <a href="/freelance-rate-calculator/">Freelance Rate</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Calculate True Business Costs, Margins &amp; Provider Fees</h1>
+      <p>Zero-bloat, instant financial calculators built for ecommerce founders, freelancers, and SaaS operators. Compare real provider costs side by side with transparent formulas.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="filter-bar" role="region" aria-label="Filter calculators">
+      <input
+        type="search"
+        id="tool-search"
+        class="search-input"
+        placeholder="Search calculators (e.g., Stripe, ROAS, freelance)..."
+        aria-label="Search calculators"
+      >
+      <div class="category-pills" role="group" aria-label="Category filter">
+        <button type="button" class="pill-btn active" data-filter="all">All Tools</button>
+        <button type="button" class="pill-btn" data-filter="Payments &amp; FX">Payments &amp; FX</button>
+        <button type="button" class="pill-btn" data-filter="Ecommerce">Ecommerce</button>
+        <button type="button" class="pill-btn" data-filter="Freelance &amp; Agency">Freelance &amp; Agency</button>
+      </div>
+    </div>
+
+    <div id="tool-directory" class="tool-grid">
+      <article class="tool-card" data-category="Payments &amp; FX" data-search="payment processing fee calculator stripe paypal square helcim wise business international">
+        <div>
+          <span class="tool-tag">Payments &amp; FX</span>
+          <h2><a href="/payment-fee-calculator/">Payment Processing Fee Calculator</a></h2>
+          <p>Compare Stripe, PayPal, Square, Helcim, and Wise Business fees by average order value, monthly volume, and international share.</p>
+        </div>
+        <a class="tool-link" href="/payment-fee-calculator/">Open Calculator</a>
+      </article>
+
+      <article class="tool-card" data-category="Ecommerce" data-search="ecommerce profit margin break even roas calculator shopify cogs shipping ad spend">
+        <div>
+          <span class="tool-tag">Ecommerce</span>
+          <h2><a href="/ecommerce-profit-margin-calculator/">Ecommerce Profit Margin &amp; Break-Even ROAS Calculator</a></h2>
+          <p>Calculate true net margin, unit contribution profit, and break-even ROAS after COGS, shipping, ad spend, and gateway fees.</p>
+        </div>
+        <a class="tool-link" href="/ecommerce-profit-margin-calculator/">Open Calculator</a>
+      </article>
+
+      <article class="tool-card" data-category="Freelance &amp; Agency" data-search="freelance hourly rate retainer calculator consulting day rate tax overhead">
+        <div>
+          <span class="tool-tag">Freelance &amp; Agency</span>
+          <h2><a href="/freelance-rate-calculator/">Freelance Hourly Rate &amp; Retainer Calculator</a></h2>
+          <p>Convert your target annual take-home income into an exact hourly rate, day rate, and monthly retainer after taxes and unbilled time.</p>
+        </div>
+        <a class="tool-link" href="/freelance-rate-calculator/">Open Calculator</a>
+      </article>
+
+      <article class="tool-card" data-category="Payments &amp; FX" data-search="international wire fx fee calculator swift bank wise business payoneer cross-border">
+        <div>
+          <span class="tool-tag">Payments &amp; FX</span>
+          <h2><a href="/international-wire-fee-calculator/">International Wire &amp; FX Fee Calculator</a></h2>
+          <p>Compare traditional bank wire + FX markup vs. Wise Business, Payoneer, and PayPal on cross-border invoices and payouts.</p>
+        </div>
+        <a class="tool-link" href="/international-wire-fee-calculator/">Open Calculator</a>
+      </article>
+
+      <article class="tool-card" data-category="Ecommerce" data-search="shopify real cost calculator tco basic grow advanced plus apps transaction fees">
+        <div>
+          <span class="tool-tag">Ecommerce</span>
+          <h2><a href="/shopify-cost-calculator/">Shopify Real Cost Calculator</a></h2>
+          <p>Model true monthly Shopify TCO including plan tier, third-party app stack, and payment transaction surcharges.</p>
+        </div>
+        <a class="tool-link" href="/shopify-cost-calculator/">Open Calculator</a>
+      </article>
+    </div>
+
+    <p id="no-results" style="display:none; color: var(--text-muted); margin-bottom: 2rem;">
+      No calculators matched your search. Clear the filter to view all available tools.
+    </p>
+
+    <section class="content-section">
+      <h2>Why StackMargin Exists</h2>
+      <p>Most online business calculators hide simple math behind email gates, slow scripts, or biased single-vendor estimates. Every tool on StackMargin runs locally in your browser with zero tracking, shows the exact formula used, and compares multiple providers against your real numbers.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StackMargin</strong> — Practical financial &amp; SaaS calculators.</div>
+      <div>Calculations are estimates for planning purposes. No cookies or personal data stored.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById("tool-search");
+      var pillButtons = document.querySelectorAll(".pill-btn");
+      var cards = document.querySelectorAll("#tool-directory .tool-card");
+      var noResults = document.getElementById("no-results");
+      var activeCategory = "all";
+
+      function applyFilters() {
+        var query = (searchInput.value || "").trim().toLowerCase();
+        var visibleCount = 0;
+
+        cards.forEach(function (card) {
+          var cat = card.getAttribute("data-category") || "";
+          var text = (card.getAttribute("data-search") || "") + " " + card.textContent.toLowerCase();
+          var matchesCat = activeCategory === "all" || cat === activeCategory;
+          var matchesQuery = !query || text.indexOf(query) !== -1;
+
+          if (matchesCat && matchesQuery) {
+            card.style.display = "";
+            visibleCount++;
+          } else {
+            card.style.display = "none";
+          }
+        });
+
+        noResults.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      searchInput.addEventListener("input", applyFilters);
+
+      pillButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          pillButtons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          activeCategory = btn.getAttribute("data-filter") || "all";
+          applyFilters();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
