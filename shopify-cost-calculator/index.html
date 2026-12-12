@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopify Real Cost Calculator (Plans, Apps &amp; Transaction Fees) | StackMargin</title>
+  <meta name="description" content="Calculate your true monthly Shopify total cost of ownership (TCO) across Basic, Grow, Advanced, and Plus plans—including card processing, third-party surcharges, and app stack.">
+  <link rel="canonical" href="https://stackmargin.netlify.app/shopify-cost-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shopify Real Cost Calculator — StackMargin">
+  <meta property="og:description" content="Find the cheapest Shopify plan for your GMV and see your true monthly cost after apps and payment fees.">
+  <meta property="og:url" content="https://stackmargin.netlify.app/shopify-cost-calculator/">
+  <meta property="og:site_name" content="StackMargin">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Shopify Real Cost Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://stackmargin.netlify.app/shopify-cost-calculator/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "When does upgrading from Shopify Basic to Grow or Advanced save money?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Higher Shopify plans include lower online credit card processing rates (2.9% on Basic, 2.7% on Grow, and 2.5% on Advanced). Once your monthly gross sales cross roughly $25,000, the 0.2% card fee reduction on Grow offsets the $50/month plan difference."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the Shopify third-party payment transaction fee?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If you use an external gateway instead of Shopify Payments, Shopify charges an additional transaction surcharge of 2.0% on Basic, 1.0% on Grow, 0.6% on Advanced, and 0.2% on Plus—on top of your external gateway's own processing fees."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much do Shopify stores typically spend on apps per month?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Early-stage stores typically spend $50 to $150/month on email, reviews, upsells, and shipping apps, while scaling D2C brands often spend $300 to $1,000+/month on their app stack."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Shopify cheaper or more expensive than WooCommerce?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "WooCommerce has $0 platform transaction surcharges and low base hosting ($4 to $30/month), making it cheaper on fixed platform overhead. Shopify often wins on checkout conversion speed and lower maintenance for scaling paid-ad brands."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Stack<span>Margin</span></a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/">All Calculators</a>
+        <a href="/payment-fee-calculator/">Payment Fees</a>
+        <a href="/ecommerce-profit-margin-calculator/">Ecommerce Margin</a>
+        <a href="/freelance-rate-calculator/">Freelance Rate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span>Shopify Real Cost Calculator</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Shopify Real Cost Calculator</h1>
+      <p>Model your true monthly Shopify total cost of ownership (TCO)—combining plan subscription, online card processing, third-party gateway surcharges, and monthly app stack.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Calculator">
+      <div class="panel">
+        <h2>Store Volume &amp; Stack</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="monthly-sales">Monthly Gross Sales ($)</label>
+            <input type="number" id="monthly-sales" value="25000" min="0" step="500">
+            <span class="input-hint">Total monthly store revenue (GMV).</span>
+          </div>
+          <div class="form-group">
+            <label for="aov">Average Order Value ($)</label>
+            <input type="number" id="aov" value="75" min="1" step="1">
+            <span class="input-hint">Used to calculate $0.30 per-order fixed fees.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="billing-cycle">Plan Billing Cycle</label>
+            <select id="billing-cycle">
+              <option value="annual" selected>Annual Billing (~25% discount)</option>
+              <option value="monthly">Month-to-Month Billing</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="gateway">Payment Gateway</label>
+            <select id="gateway">
+              <option value="shopify-payments" selected>Shopify Payments (0% surcharge)</option>
+              <option value="third-party">Third-Party Gateway (+0.2%–2.0% fee)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="app-spend">Monthly Third-Party Apps Spend ($)</label>
+          <input type="number" id="app-spend" value="120" min="0" step="10">
+          <span class="input-hint">Reviews, email/SMS, upsells, subscriptions, and analytics apps.</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>True Shopify TCO Breakdown</h2>
+        <div class="metric-grid">
+          <div class="metric-card is-winner">
+            <div class="metric-label">Lowest-TCO Plan</div>
+            <div class="metric-value" id="res-best-cost">$0.00</div>
+            <div class="metric-sub" id="res-best-plan">Calculating...</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Effective Platform %</div>
+            <div class="metric-value" id="res-eff-pct">0.0%</div>
+            <div class="metric-sub">All-in % of gross sales</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Annualized Shopify TCO</div>
+            <div class="metric-value" id="res-annual-tco">$0</div>
+            <div class="metric-sub" id="res-orders-mo">0 orders / month</div>
+          </div>
+          <div class="metric-card is-warn">
+            <div class="metric-label">Basic vs. Best Plan Gap</div>
+            <div class="metric-value" id="res-plan-savings">$0</div>
+            <div class="metric-sub">Annual savings on optimal tier</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comparison-table" aria-label="Shopify Plan TCO Comparison">
+            <thead>
+              <tr>
+                <th>Shopify Plan</th>
+                <th>Plan + Apps</th>
+                <th>Processing + Surcharge</th>
+                <th>Monthly TCO</th>
+                <th>% of Sales</th>
+              </tr>
+            </thead>
+            <tbody id="shopify-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div id="monetization-cta"></div>
+
+    <section class="content-section">
+      <h2>Methodology &amp; Shopify TCO Formulas</h2>
+      <p>Shopify's sticker price ($29–$299/month) rarely reflects your real monthly bill. This calculator models all four cost layers simultaneously:</p>
+      <div class="formula-box">
+        Orders = Monthly Gross Sales / AOV<br>
+        Processing Fee = (Monthly Sales * (Card % + 3rd-Party Surcharge %)) + (Orders * $0.30)<br>
+        Monthly TCO = Plan Subscription + App Stack + Processing Fee
+      </div>
+      <p><strong>Standard US Shopify Plan Assumptions:</strong></p>
+      <ul>
+        <li><strong>Basic ($29/mo annual, $39 monthly):</strong> 2.90% + $0.30 online card rate; 2.0% third-party gateway surcharge.</li>
+        <li><strong>Grow / Shopify ($79/mo annual, $105 monthly):</strong> 2.70% + $0.30 online card rate; 1.0% third-party gateway surcharge.</li>
+        <li><strong>Advanced ($299/mo annual, $399 monthly):</strong> 2.50% + $0.30 online card rate; 0.6% third-party gateway surcharge.</li>
+        <li><strong>Shopify Plus ($2,300/mo 3-yr, $2,500 1-yr):</strong> ~2.25% + $0.30 blended card rate; 0.2% third-party gateway surcharge.</li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>When does upgrading from Shopify Basic to Grow or Advanced save money?</h3>
+          <p>Higher Shopify plans include lower online credit card processing rates (2.9% on Basic, 2.7% on Grow, and 2.5% on Advanced). Once your monthly gross sales cross roughly $25,000, the 0.2% card fee reduction on Grow offsets the $50/month plan difference.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the Shopify third-party payment transaction fee?</h3>
+          <p>If you use an external gateway instead of Shopify Payments, Shopify charges an additional transaction surcharge of 2.0% on Basic, 1.0% on Grow, 0.6% on Advanced, and 0.2% on Plus—on top of your external gateway's own processing fees.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How much do Shopify stores typically spend on apps per month?</h3>
+          <p>Early-stage stores typically spend $50 to $150/month on email, reviews, upsells, and shipping apps, while scaling D2C brands often spend $300 to $1,000+/month on their app stack.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is Shopify cheaper or more expensive than WooCommerce?</h3>
+          <p>WooCommerce has $0 platform transaction surcharges and low base hosting ($4 to $30/month), making it cheaper on fixed platform overhead. Shopify often wins on checkout conversion speed and lower maintenance for scaling paid-ad brands.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-tools"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StackMargin</strong> — Practical financial &amp; SaaS calculators.</div>
+      <div>US baseline Shopify pricing; international card and Amex rates may vary.</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/core.js"></script>
+  <script>
+    (function () {
+      var SM = window.StackMargin;
+      var salesEl = document.getElementById("monthly-sales");
+      var aovEl = document.getElementById("aov");
+      var cycleEl = document.getElementById("billing-cycle");
+      var gatewayEl = document.getElementById("gateway");
+      var appsEl = document.getElementById("app-spend");
+
+      var resBestCost = document.getElementById("res-best-cost");
+      var resBestPlan = document.getElementById("res-best-plan");
+      var resEffPct = document.getElementById("res-eff-pct");
+      var resAnnualTco = document.getElementById("res-annual-tco");
+      var resOrdersMo = document.getElementById("res-orders-mo");
+      var resPlanSavings = document.getElementById("res-plan-savings");
+      var tableBody = document.getElementById("shopify-table-body");
+
+      var PLANS = [
+        { name: "Basic", annualPrice: 29, monthlyPrice: 39, cardPct: 0.029, fixed: 0.30, thirdPartyPct: 0.02 },
+        { name: "Grow (Shopify)", annualPrice: 79, monthlyPrice: 105, cardPct: 0.027, fixed: 0.30, thirdPartyPct: 0.01 },
+        { name: "Advanced", annualPrice: 299, monthlyPrice: 399, cardPct: 0.025, fixed: 0.30, thirdPartyPct: 0.006 },
+        { name: "Shopify Plus", annualPrice: 2300, monthlyPrice: 2500, cardPct: 0.0225, fixed: 0.30, thirdPartyPct: 0.002 }
+      ];
+
+      function calculate() {
+        var sales = SM.clampMin(SM.safeNumber(salesEl.value, 0), 0);
+        var aov = SM.clampMin(SM.safeNumber(aovEl.value, 1), 1);
+        var isAnnual = cycleEl.value === "annual";
+        var isThirdParty = gatewayEl.value === "third-party";
+        var apps = SM.clampMin(SM.safeNumber(appsEl.value, 0), 0);
+
+        var orders = sales > 0 ? sales / aov : 0;
+
+        var results = PLANS.map(function (plan) {
+          var subCost = isAnnual ? plan.annualPrice : plan.monthlyPrice;
+          var fixedStack = subCost + apps;
+          var rate = plan.cardPct + (isThirdParty ? plan.thirdPartyPct : 0);
+          var processingCost = sales > 0 ? (sales * rate) + (orders * plan.fixed) : 0;
+          var totalTco = fixedStack + processingCost;
+          var pctOfSales = sales > 0 ? (totalTco / sales) * 100 : 0;
+
+          return {
+            name: plan.name,
+            fixedStack: fixedStack,
+            processingCost: processingCost,
+            totalTco: totalTco,
+            pctOfSales: pctOfSales
+          };
+        });
+
+        var sorted = results.slice().sort(function (a, b) {
+          return a.totalTco - b.totalTco;
+        });
+
+        var best = sorted[0];
+        var basic = results[0];
+        var annualGapVsBasic = Math.max(0, (basic.totalTco - best.totalTco) * 12);
+
+        resBestCost.textContent = SM.formatCurrency(best.totalTco);
+        resBestPlan.textContent = best.name + " is lowest TCO";
+        resEffPct.textContent = SM.formatPercent(best.pctOfSales, 2);
+        resAnnualTco.textContent = SM.formatCurrency(best.totalTco * 12, "USD", 0);
+        resOrdersMo.textContent = SM.formatNumber(Math.round(orders)) + " orders / month";
+        resPlanSavings.textContent = SM.formatCurrency(annualGapVsBasic, "USD", 0);
+
+        tableBody.innerHTML = results
+          .map(function (r) {
+            var isWinner = r.name === best.name;
+            return (
+              '<tr class="' + (isWinner ? "winner-row" : "") + '">' +
+              "<td>" + r.name + (isWinner ? '<span class="winner-badge">Best TCO</span>' : "") + "</td>" +
+              "<td>" + SM.formatCurrency(r.fixedStack) + "</td>" +
+              "<td>" + SM.formatCurrency(r.processingCost) + "</td>" +
+              "<td>" + SM.formatCurrency(r.totalTco) + "</td>" +
+              "<td>" + SM.formatPercent(r.pctOfSales, 2) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        var contextMsg = sales > 0
+          ? "At " + SM.formatCurrency(sales, "USD", 0) + "/mo GMV, " + best.name + " minimizes your Shopify TCO at " + SM.formatCurrency(best.totalTco, "USD", 0) + "/mo (" + SM.formatPercent(best.pctOfSales, 2) + " of sales)."
+          : "Enter your monthly gross sales above to find the lowest-cost Shopify plan.";
+
+        SM.renderMonetization("monetization-cta", "ecommerce-platforms", contextMsg);
+      }
+
+      [salesEl, aovEl, appsEl].forEach(function (el) {
+        el.addEventListener("input", calculate);
+      });
+      cycleEl.addEventListener("change", calculate);
+      gatewayEl.addEventListener("change", calculate);
+
+      calculate();
+      SM.renderRelatedTools("related-tools", "shopify-cost-calculator");
+    })();
+  </script>
+</body>
+</html>
