@@ -41,6 +41,22 @@
       category: "Ecommerce",
       description:
         "Model true monthly Shopify TCO across Basic, Grow, Advanced, and Plus plans including app stack and gateway fees."
+    },
+    {
+      slug: "email-marketing-cost-calculator",
+      url: "/email-marketing-cost-calculator/",
+      title: "Email Marketing Cost Calculator",
+      category: "SaaS & Email",
+      description:
+        "Compare subscriber-tier and send-volume pricing across Kit, ActiveCampaign, Mailchimp, and Brevo from 500 to 100,000+ contacts."
+    },
+    {
+      slug: "saas-churn-ltv-calculator",
+      url: "/saas-churn-ltv-calculator/",
+      title: "SaaS Churn, LTV & MRR Growth Calculator",
+      category: "SaaS & Email",
+      description:
+        "Model monthly churn impact on Customer Lifetime Value (LTV), CAC payback period, and 12-month ARR trajectory."
     }
   ];
 
