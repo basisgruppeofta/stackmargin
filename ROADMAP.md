@@ -25,8 +25,8 @@
 ---
 
 ## Stage 2: High-Intent Comparison Matrices (Preview — Auto-Expand Before Stage 1 Ends)
-- [ ] Best Payment Processor for High-Ticket Invoices ($2,000+) (`/best-payment-processor-high-ticket/`)
-- [ ] Best Business Bank for International Freelancers (`/best-business-bank-freelancers/`)
+- [x] Best Payment Processor for High-Ticket Invoices ($2,000+) (`/best-payment-processor-high-ticket/`)
+- [x] Best Business Bank for International Freelancers (`/best-business-bank-freelancers/`)
 - [ ] Best Email Marketing Platform for 10,000+ Subscribers (`/best-email-platform-10k-subscribers/`)
 - [ ] Best Ecommerce Platform for Low-Margin Physical Products (`/best-ecommerce-platform-low-margin/`)
 - [ ] Best Accounting Software for Solo Consultants (`/best-accounting-software-consultants/`)
