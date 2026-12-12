@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contractor vs. Full-Time Employee Cost Calculator | StackMargin</title>
+  <meta name="description" content="Compare the true loaded cost of a full-time salaried employee (payroll taxes, benefits, PTO, overhead) against a contractor day or hourly rate.">
+  <link rel="canonical" href="https://stackmargin.netlify.app/contractor-vs-employee-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contractor vs. Full-Time Employee Cost Calculator — StackMargin">
+  <meta property="og:description" content="Calculate true loaded employee cost per productive hour vs. independent contractor rates.">
+  <meta property="og:url" content="https://stackmargin.netlify.app/contractor-vs-employee-calculator/">
+  <meta property="og:site_name" content="StackMargin">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Contractor vs. Full-Time Employee Cost Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://stackmargin.netlify.app/contractor-vs-employee-calculator/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does a full-time employee actually cost beyond base salary?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Once you add employer payroll taxes (7.65%–15%), health insurance, 401(k)/pension match, equipment, software, and paid time off, a full-time employee typically costs 1.25x to 1.40x their base salary."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "At what point is hiring a full-time employee cheaper than a contractor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If you need consistent full-time capacity (1,600+ hours/year) and the contractor rate is more than 1.5x the equivalent base hourly salary, a full-time hire is usually cheaper annually. For part-time, seasonal, or specialized project work under 1,000 hours/year, contractors win."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do paid holidays and PTO affect effective employee hourly cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A 2,080-hour work year shrinks to roughly 1,880 productive hours after 20–25 days of PTO, sick leave, and public holidays—raising the true cost per productive hour by ~10.6%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I pay international contractors without expensive bank wire fees?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Using multi-currency business accounts like Wise Business lets you pay remote contractors in USD, EUR, or GBP with mid-market FX rates instead of losing 3%–4% on bank SWIFT markups."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Stack<span>Margin</span></a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/">All Calculators</a>
+        <a href="/payment-fee-calculator/">Payment Fees</a>
+        <a href="/ecommerce-profit-margin-calculator/">Ecommerce Margin</a>
+        <a href="/freelance-rate-calculator/">Freelance Rate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span>Contractor vs. Full-Time Employee Cost Calculator</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Contractor vs. Full-Time Employee Cost Calculator</h1>
+      <p>Compare the fully loaded annual and hourly cost of a salaried employee (taxes, benefits, PTO, equipment) against an independent contractor.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Calculator">
+      <div class="panel">
+        <h2>Role &amp; Compensation Inputs</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="base-salary">Employee Base Salary ($/yr)</label>
+            <input type="number" id="base-salary" value="95000" min="0" step="2500">
+          </div>
+          <div class="form-group">
+            <label for="burden-pct">Payroll Tax &amp; Benefits Burden (%)</label>
+            <input type="number" id="burden-pct" value="28" min="0" max="80" step="1">
+            <span class="input-hint">Taxes, healthcare, pension/401k, insurance (25%–35%).</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pto-days">Annual PTO + Holidays (Days)</label>
+            <input type="number" id="pto-days" value="25" min="0" max="60" step="1">
+          </div>
+          <div class="form-group">
+            <label for="annual-overhead">Equipment &amp; Software ($/yr)</label>
+            <input type="number" id="annual-overhead" value="4500" min="0" step="250">
+            <span class="input-hint">Laptop, SaaS seats, onboarding, HR overhead.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contractor-rate">Contractor Hourly Rate ($/hr)</label>
+            <input type="number" id="contractor-rate" value="85" min="0" step="5">
+          </div>
+          <div class="form-group">
+            <label for="hours-needed">Productive Hours Needed / Year</label>
+            <input type="number" id="hours-needed" value="1500" min="100" max="2200" step="50">
+            <span class="input-hint">Full-time net productive year is ~1,880 hrs.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Loaded Cost Comparison</h2>
+        <div class="metric-grid">
+          <div class="metric-card is-winner">
+            <div class="metric-label">Lower Annual Cost</div>
+            <div class="metric-value" id="res-winner-cost">$0</div>
+            <div class="metric-sub" id="res-winner-name">Calculating...</div>
+          </div>
+          <div class="metric-card is-warn">
+            <div class="metric-label">Annual Cost Difference</div>
+            <div class="metric-value" id="res-savings">$0</div>
+            <div class="metric-sub" id="res-savings-sub">Employee vs. Contractor</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Loaded Employee Cost / Hr</div>
+            <div class="metric-value" id="res-emp-hr">$0.00</div>
+            <div class="metric-sub" id="res-emp-total">$0/yr total loaded</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Break-Even Hours / Year</div>
+            <div class="metric-value" id="res-be-hours">0 hrs</div>
+            <div class="metric-sub">Above this, full-time is cheaper</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comparison-table" aria-label="Employee vs Contractor Breakdown">
+            <thead>
+              <tr>
+                <th>Engagement Type</th>
+                <th>Effective $/Hr</th>
+                <th>Hours Used</th>
+                <th>Annual Cost</th>
+              </tr>
+            </thead>
+            <tbody id="hire-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div id="monetization-cta"></div>
+
+    <section class="content-section">
+      <h2>Methodology &amp; Loaded Cost Formulas</h2>
+      <div class="formula-box">
+        Loaded Employee Annual Cost = Base Salary * (1 + Burden %) + Equipment &amp; Software Overhead<br>
+        Employee Productive Hours = (260 - PTO &amp; Holidays) * 8<br>
+        Employee Loaded Cost / Hour = Loaded Annual Cost / Employee Productive Hours<br>
+        Contractor Annual Cost = Contractor Hourly Rate * Productive Hours Needed
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>How much does a full-time employee actually cost beyond base salary?</h3>
+          <p>Once you add employer payroll taxes (7.65%–15%), health insurance, 401(k)/pension match, equipment, software, and paid time off, a full-time employee typically costs 1.25x to 1.40x their base salary.</p>
+        </div>
+        <div class="faq-item">
+          <h3>At what point is hiring a full-time employee cheaper than a contractor?</h3>
+          <p>If you need consistent full-time capacity (1,600+ hours/year) and the contractor rate is more than 1.5x the equivalent base hourly salary, a full-time hire is usually cheaper annually. For part-time, seasonal, or specialized project work under 1,000 hours/year, contractors win.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do paid holidays and PTO affect effective employee hourly cost?</h3>
+          <p>A 2,080-hour work year shrinks to roughly 1,880 productive hours after 20–25 days of PTO, sick leave, and public holidays—raising the true cost per productive hour by ~10.6%.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I pay international contractors without expensive bank wire fees?</h3>
+          <p>Yes. Using multi-currency business accounts like Wise Business lets you pay remote contractors in USD, EUR, or GBP with mid-market FX rates instead of losing 3%–4% on bank SWIFT markups.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-tools"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StackMargin</strong> — Practical financial &amp; SaaS calculators.</div>
+      <div>Assumes 260 standard workdays/year before PTO and public holidays.</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/core.js"></script>
+  <script>
+    (function () {
+      var SM = window.StackMargin;
+      var salEl = document.getElementById("base-salary");
+      var burdenEl = document.getElementById("burden-pct");
+      var ptoEl = document.getElementById("pto-days");
+      var ovhEl = document.getElementById("annual-overhead");
+      var rateEl = document.getElementById("contractor-rate");
+      var hrsEl = document.getElementById("hours-needed");
+
+      var resWinnerCost = document.getElementById("res-winner-cost");
+      var resWinnerName = document.getElementById("res-winner-name");
+      var resSavings = document.getElementById("res-savings");
+      var resSavingsSub = document.getElementById("res-savings-sub");
+      var resEmpHr = document.getElementById("res-emp-hr");
+      var resEmpTotal = document.getElementById("res-emp-total");
+      var resBeHours = document.getElementById("res-be-hours");
+      var tableBody = document.getElementById("hire-table-body");
+
+      function calculate() {
+        var sal = SM.clampMin(SM.safeNumber(salEl.value, 0), 0);
+        var burden = SM.clampMin(SM.safeNumber(burdenEl.value, 0), 0) / 100;
+        var pto = Math.min(100, SM.clampMin(SM.safeNumber(ptoEl.value, 0), 0));
+        var ovh = SM.clampMin(SM.safeNumber(ovhEl.value, 0), 0);
+        var cRate = SM.clampMin(SM.safeNumber(rateEl.value, 0), 0);
+        var hrsNeeded = SM.clampMin(SM.safeNumber(hrsEl.value, 1), 1);
+
+        var empLoadedTotal = sal * (1 + burden) + ovh;
+        var empProdHours = Math.max(1, (260 - pto) * 8);
+        var empHourly = empLoadedTotal / empProdHours;
+        var contractorAnnual = cRate * hrsNeeded;
+        var beHours = cRate > 0 ? empLoadedTotal / cRate : 0;
+
+        var empWins = empLoadedTotal <= contractorAnnual;
+        var winnerCost = empWins ? empLoadedTotal : contractorAnnual;
+        var winnerName = empWins ? "Full-Time Employee" : "Independent Contractor";
+        var diff = Math.abs(empLoadedTotal - contractorAnnual);
+
+        resWinnerCost.textContent = SM.formatCurrency(winnerCost, "USD", 0);
+        resWinnerName.textContent = winnerName + " is cheaper";
+        resSavings.textContent = SM.formatCurrency(diff, "USD", 0);
+        resSavingsSub.textContent = empWins ? "Saved vs. contractor" : "Saved vs. full-time hire";
+        resEmpHr.textContent = SM.formatCurrency(empHourly, "USD", 2);
+        resEmpTotal.textContent = SM.formatCurrency(empLoadedTotal, "USD", 0) + "/yr total loaded";
+        resBeHours.textContent = SM.formatNumber(Math.round(beHours)) + " hrs";
+
+        var rows = [
+          { name: "Full-Time Employee (Loaded)", hr: empHourly, hrs: empProdHours, annual: empLoadedTotal, win: empWins },
+          { name: "Independent Contractor", hr: cRate, hrs: hrsNeeded, annual: contractorAnnual, win: !empWins }
+        ];
+
+        tableBody.innerHTML = rows
+          .map(function (r) {
+            return (
+              '<tr class="' + (r.win ? "winner-row" : "") + '">' +
+              "<td>" + r.name + (r.win ? '<span class="winner-badge">Lower Cost</span>' : "") + "</td>" +
+              "<td>" + SM.formatCurrency(r.hr, "USD", 2) + "/hr</td>" +
+              "<td>" + SM.formatNumber(r.hrs) + " hrs</td>" +
+              "<td>" + SM.formatCurrency(r.annual, "USD", 0) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        var contextMsg = "For " + SM.formatNumber(hrsNeeded) + " hrs/year, " + winnerName + " saves " + SM.formatCurrency(diff, "USD", 0) + "/year. Pay contractors & track expenses cleanly.";
+        SM.renderMonetization("monetization-cta", "freelance-accounting", contextMsg);
+      }
+
+      [salEl, burdenEl, ptoEl, ovhEl, rateEl, hrsEl].forEach(function (el) {
+        el.addEventListener("input", calculate);
+      });
+
+      calculate();
+      SM.renderRelatedTools("related-tools", "contractor-vs-employee-calculator");
+    })();
+  </script>
+</body>
+</html>
