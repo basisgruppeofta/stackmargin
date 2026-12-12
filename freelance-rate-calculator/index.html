@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelance Hourly Rate &amp; Retainer Calculator | StackMargin</title>
+  <meta name="description" content="Calculate your exact freelance hourly rate, day rate, and monthly retainer from your target net income, tax rate, business overhead, and billable hours.">
+  <link rel="canonical" href="https://stackmargin.netlify.app/freelance-rate-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Freelance Hourly Rate &amp; Retainer Calculator — StackMargin">
+  <meta property="og:description" content="Stop underpricing your time. Convert your target take-home income into an accurate hourly rate, day rate, and retainer.">
+  <meta property="og:url" content="https://stackmargin.netlify.app/freelance-rate-calculator/">
+  <meta property="og:site_name" content="StackMargin">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Freelance Hourly Rate & Retainer Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://stackmargin.netlify.app/freelance-rate-calculator/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many billable hours per week should a freelancer assume?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most full-time solo freelancers average 20 to 28 billable hours per week. The remaining 12 to 20 hours go toward sales calls, proposals, invoicing, bookkeeping, and admin."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is a freelance hourly rate higher than an equivalent employee salary divided by 2,080?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Employees receive paid time off, employer-paid payroll taxes, health insurance, and software/equipment. Freelancers must fund their own taxes, unbilled admin time, vacation weeks, and business overhead."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How should I price a monthly freelance retainer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply your required hourly rate by the committed monthly hours (for example, 20 or 40 hours/month). Many consultants offer a modest 5% to 10% retainer discount only in exchange for guaranteed multi-month commitments and upfront billing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What expenses count toward annual freelance overhead?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Include accounting and invoicing software, cloud subscriptions, hardware depreciation, liability insurance, coworking or home-office costs, and payment processing or FX fees on client invoices."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Stack<span>Margin</span></a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/">All Calculators</a>
+        <a href="/payment-fee-calculator/">Payment Fees</a>
+        <a href="/ecommerce-profit-margin-calculator/">Ecommerce Margin</a>
+        <a href="/freelance-rate-calculator/" aria-current="page">Freelance Rate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span>Freelance Hourly Rate &amp; Retainer Calculator</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Freelance Hourly Rate &amp; Retainer Calculator</h1>
+      <p>Convert your target annual take-home pay into a realistic hourly rate, day rate, and monthly retainer after taxes, unbilled hours, and overhead.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Calculator">
+      <div class="panel">
+        <h2>Income &amp; Capacity Inputs</h2>
+        <div class="form-group">
+          <label for="target-net">Target Annual Take-Home Pay (Net $)</label>
+          <input type="number" id="target-net" value="85000" min="0" step="1000">
+          <span class="input-hint">What you want to keep personally after taxes and expenses.</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tax-rate">Effective Tax Rate (%)</label>
+            <input type="number" id="tax-rate" value="28" min="0" max="75" step="1">
+            <span class="input-hint">Income + self-employment tax.</span>
+          </div>
+          <div class="form-group">
+            <label for="overhead">Annual Overhead ($)</label>
+            <input type="number" id="overhead" value="4500" min="0" step="250">
+            <span class="input-hint">Software, hardware, insurance, FX fees.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="work-weeks">Working Weeks / Year</label>
+            <input type="number" id="work-weeks" value="46" min="1" max="52" step="1">
+            <span class="input-hint">52 minus vacation &amp; sick weeks.</span>
+          </div>
+          <div class="form-group">
+            <label for="billable-hours">Billable Hours / Week</label>
+            <input type="number" id="billable-hours" value="25" min="1" max="80" step="1">
+            <span class="input-hint">Excludes admin, sales &amp; invoicing.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Recommended Pricing</h2>
+        <div class="metric-grid">
+          <div class="metric-card is-winner">
+            <div class="metric-label">Minimum Hourly Rate</div>
+            <div class="metric-value" id="res-hourly">$0.00</div>
+            <div class="metric-sub" id="res-billable-yr">0 billable hrs / year</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Day Rate (8 Hours)</div>
+            <div class="metric-value" id="res-daily">$0.00</div>
+            <div class="metric-sub">Standard full-day consulting</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Required Gross Revenue</div>
+            <div class="metric-value" id="res-gross">$0.00</div>
+            <div class="metric-sub" id="res-tax-amt">Includes taxes + overhead</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">40-Hr Monthly Retainer</div>
+            <div class="metric-value" id="res-retainer">$0.00</div>
+            <div class="metric-sub">Or 20 hrs/mo: <span id="res-half-retainer">$0.00</span></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comparison-table" aria-label="Annual Revenue Breakdown">
+            <thead>
+              <tr>
+                <th>Revenue Component</th>
+                <th>Annual Amount</th>
+                <th>Monthly Avg</th>
+              </tr>
+            </thead>
+            <tbody id="rate-breakdown-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div id="monetization-cta"></div>
+
+    <section class="content-section">
+      <h2>Formulas &amp; Methodology</h2>
+      <div class="formula-box">
+        Pre-Tax Net Needed = Target Take-Home / (1 - Tax Rate %)<br>
+        Required Gross Revenue = Pre-Tax Net Needed + Annual Overhead<br>
+        Annual Billable Hours = Working Weeks * Billable Hours per Week<br>
+        Hourly Rate = Required Gross Revenue / Annual Billable Hours
+      </div>
+      <p>Notice that business overhead is added <em>after</em> grossing up for income tax, assuming your legitimate business expenses are tax-deductible before calculating taxable profit.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>How many billable hours per week should a freelancer assume?</h3>
+          <p>Most full-time solo freelancers average 20 to 28 billable hours per week. The remaining 12 to 20 hours go toward sales calls, proposals, invoicing, bookkeeping, and admin.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why is a freelance hourly rate higher than an equivalent employee salary divided by 2,080?</h3>
+          <p>Employees receive paid time off, employer-paid payroll taxes, health insurance, and software/equipment. Freelancers must fund their own taxes, unbilled admin time, vacation weeks, and business overhead.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How should I price a monthly freelance retainer?</h3>
+          <p>Multiply your required hourly rate by the committed monthly hours (for example, 20 or 40 hours/month). Many consultants offer a modest 5% to 10% retainer discount only in exchange for guaranteed multi-month commitments and upfront billing.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What expenses count toward annual freelance overhead?</h3>
+          <p>Include accounting and invoicing software, cloud subscriptions, hardware depreciation, liability insurance, coworking or home-office costs, and payment processing or FX fees on client invoices.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-tools"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StackMargin</strong> — Practical financial &amp; SaaS calculators.</div>
+      <div>Consult a local CPA for exact tax withholding obligations.</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/core.js"></script>
+  <script>
+    (function () {
+      var SM = window.StackMargin;
+      var netEl = document.getElementById("target-net");
+      var taxEl = document.getElementById("tax-rate");
+      var overheadEl = document.getElementById("overhead");
+      var weeksEl = document.getElementById("work-weeks");
+      var hoursEl = document.getElementById("billable-hours");
+
+      var resHourly = document.getElementById("res-hourly");
+      var resBillableYr = document.getElementById("res-billable-yr");
+      var resDaily = document.getElementById("res-daily");
+      var resGross = document.getElementById("res-gross");
+      var resTaxAmt = document.getElementById("res-tax-amt");
+      var resRetainer = document.getElementById("res-retainer");
+      var resHalfRetainer = document.getElementById("res-half-retainer");
+      var breakdownBody = document.getElementById("rate-breakdown-body");
+
+      function calculate() {
+        var targetNet = SM.clampMin(SM.safeNumber(netEl.value, 0), 0);
+        var taxPct = Math.min(75, SM.clampMin(SM.safeNumber(taxEl.value, 0), 0)) / 100;
+        var overhead = SM.clampMin(SM.safeNumber(overheadEl.value, 0), 0);
+        var weeks = Math.min(52, SM.clampMin(SM.safeNumber(weeksEl.value, 1), 1));
+        var hoursPerWeek = Math.min(80, SM.clampMin(SM.safeNumber(hoursEl.value, 1), 1));
+
+        var preTaxIncome = targetNet / (1 - taxPct);
+        var estimatedTaxes = preTaxIncome - targetNet;
+        var grossRevenue = preTaxIncome + overhead;
+        var annualBillableHours = weeks * hoursPerWeek;
+        var hourlyRate = annualBillableHours > 0 ? grossRevenue / annualBillableHours : 0;
+        var dayRate = hourlyRate * 8;
+        var retainer40 = hourlyRate * 40;
+        var retainer20 = hourlyRate * 20;
+
+        resHourly.textContent = SM.formatCurrency(hourlyRate);
+        resBillableYr.textContent = SM.formatNumber(Math.round(annualBillableHours)) + " billable hrs / year";
+        resDaily.textContent = SM.formatCurrency(dayRate, "USD", 0);
+        resGross.textContent = SM.formatCurrency(grossRevenue, "USD", 0);
+        resTaxAmt.textContent = "Est. taxes: " + SM.formatCurrency(estimatedTaxes, "USD", 0);
+        resRetainer.textContent = SM.formatCurrency(retainer40, "USD", 0);
+        resHalfRetainer.textContent = SM.formatCurrency(retainer20, "USD", 0);
+
+        var rows = [
+          { label: "Target Net Take-Home Pay", annual: targetNet },
+          { label: "Estimated Income & Self-Emp. Taxes", annual: estimatedTaxes },
+          { label: "Annual Business Overhead", annual: overhead },
+          { label: "Required Gross Annual Revenue", annual: grossRevenue, highlight: true }
+        ];
+
+        breakdownBody.innerHTML = rows
+          .map(function (r) {
+            return (
+              '<tr class="' + (r.highlight ? "winner-row" : "") + '">' +
+              "<td>" + (r.highlight ? "<strong>" + r.label + "</strong>" : r.label) + "</td>" +
+              "<td>" + (r.highlight ? "<strong>" + SM.formatCurrency(r.annual, "USD", 0) + "</strong>" : SM.formatCurrency(r.annual, "USD", 0)) + "</td>" +
+              "<td>" + SM.formatCurrency(r.annual / 12, "USD", 0) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        var contextMsg = "To net " + SM.formatCurrency(targetNet, "USD", 0) + "/yr, bill at least " + SM.formatCurrency(hourlyRate) + "/hr. Automate invoicing and avoid 3%–5% payment wire markups to protect your net rate.";
+        SM.renderMonetization("monetization-cta", "freelance-accounting", contextMsg);
+      }
+
+      [netEl, taxEl, overheadEl, weeksEl, hoursEl].forEach(function (el) {
+        el.addEventListener("input", calculate);
+      });
+
+      calculate();
+      SM.renderRelatedTools("related-tools", "freelance-rate-calculator");
+    })();
+  </script>
+</body>
+</html>
