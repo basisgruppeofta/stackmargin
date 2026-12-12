@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3PL &amp; Dropshipping Fulfillment Cost Calculator | StackMargin</title>
+  <meta name="description" content="Compare self-fulfillment vs. 3PL pick-and-pack, pallet storage, and discounted shipping vs. dropshipping fulfillment costs per order and per month.">
+  <link rel="canonical" href="https://stackmargin.netlify.app/fulfillment-cost-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="3PL &amp; Dropshipping Fulfillment Cost Calculator — StackMargin">
+  <meta property="og:description" content="Model true per-order and monthly fulfillment costs across in-house packing, 3PL warehouses, and dropshipping.">
+  <meta property="og:url" content="https://stackmargin.netlify.app/fulfillment-cost-calculator/">
+  <meta property="og:site_name" content="StackMargin">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "3PL & Dropshipping Fulfillment Cost Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://stackmargin.netlify.app/fulfillment-cost-calculator/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "When does switching from self-fulfillment to a 3PL make financial sense?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most ecommerce brands break even on a 3PL between 300 and 500 orders per month. At that volume, 3PL bulk carrier discounts (10%–25% off shipping) and saved packing labor offset pick-and-pack and pallet storage fees."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are typical 3PL pick-and-pack and storage fees?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Standard US 3PLs charge $2.50 to $4.00 for the first item picked, $0.50 to $1.00 per additional unit, $0.75 to $1.50 for packaging/dunnage, and $15 to $35 per pallet per month for warehouse storage."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does dimensional weight (DIM weight) affect shipping costs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Carriers bill whichever is greater: actual weight or dimensional weight (L × W × H / 139). Oversized boxes can double your postage bill, which is why right-sized poly mailers or 3PL box optimization saves $1 to $3 per order."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is dropshipping cheaper than 3PL fulfillment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dropshipping removes upfront inventory and storage fees, but suppliers typically charge higher per-unit product prices and $4 to $8+ in individual e-packet/handling fees, eroding gross margin at scale."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Stack<span>Margin</span></a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/">All Calculators</a>
+        <a href="/payment-fee-calculator/">Payment Fees</a>
+        <a href="/ecommerce-profit-margin-calculator/">Ecommerce Margin</a>
+        <a href="/freelance-rate-calculator/">Freelance Rate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span>3PL &amp; Dropshipping Fulfillment Cost Calculator</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>3PL &amp; Dropshipping Fulfillment Cost Calculator</h1>
+      <p>Compare in-house self-fulfillment against 3PL pick-and-pack warehouses and dropshipping—including packing labor, pallet storage, and carrier shipping discounts.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Calculator">
+      <div class="panel">
+        <h2>Order Volume &amp; Warehouse Inputs</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="monthly-orders">Monthly Shipped Orders</label>
+            <input type="number" id="monthly-orders" value="600" min="1" step="50">
+            <span class="input-hint">Total packages shipped per month.</span>
+          </div>
+          <div class="form-group">
+            <label for="units-order">Avg Units Per Order</label>
+            <input type="number" id="units-order" value="1.6" min="1" step="0.1">
+            <span class="input-hint">Extra units add 3PL pick fees (~$0.75/unit).</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="base-shipping">Base Shipping Cost / Order ($)</label>
+            <input type="number" id="base-shipping" value="7.50" min="0" step="0.25">
+            <span class="input-hint">Average retail/Shopify label cost before 3PL discount.</span>
+          </div>
+          <div class="form-group">
+            <label for="threepl-discount">3PL Carrier Rate Discount (%)</label>
+            <input type="number" id="threepl-discount" value="15" min="0" max="50" step="1">
+            <span class="input-hint">Typical 3PL negotiated postage savings: 10%–22%.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pallets">Pallets Stored</label>
+            <input type="number" id="pallets" value="6" min="0" step="1">
+            <span class="input-hint">Assumed $25/pallet/mo in 3PL storage.</span>
+          </div>
+          <div class="form-group">
+            <label for="labor-rate">In-House Packing Labor ($/hr)</label>
+            <input type="number" id="labor-rate" value="22" min="0" step="1">
+            <span class="input-hint">At ~6 mins per order (10 orders/hour).</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Fulfillment Cost Comparison</h2>
+        <div class="metric-grid">
+          <div class="metric-card is-winner">
+            <div class="metric-label">Lowest Monthly Cost</div>
+            <div class="metric-value" id="res-lowest-cost">$0</div>
+            <div class="metric-sub" id="res-lowest-name">Calculating...</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Best Cost Per Order</div>
+            <div class="metric-value" id="res-per-order">$0.00</div>
+            <div class="metric-sub">All-in pick, pack, storage &amp; ship</div>
+          </div>
+          <div class="metric-card is-warn">
+            <div class="metric-label">Annual Savings</div>
+            <div class="metric-value" id="res-annual-savings">$0</div>
+            <div class="metric-sub" id="res-savings-sub">Highest vs. lowest method</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">In-House Packing Hours</div>
+            <div class="metric-value" id="res-labor-hrs">0 hrs</div>
+            <div class="metric-sub">Saved per month with 3PL</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comparison-table" aria-label="Fulfillment Method Comparison">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Pick/Pack + Labor</th>
+                <th>Shipping + Storage</th>
+                <th>Cost / Order</th>
+                <th>Monthly Total</th>
+              </tr>
+            </thead>
+            <tbody id="fulfillment-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div id="monetization-cta"></div>
+
+    <section class="content-section">
+      <h2>Methodology &amp; Fulfillment Formulas</h2>
+      <div class="formula-box">
+        In-House Cost = Orders * ((Labor $/hr * 0.10 hrs) + $1.10 Box/Label + Base Shipping)<br>
+        3PL Cost = Orders * ($3.00 Base Pick + Extra Units * $0.75 + $0.85 Pack + Base Shipping * (1 - Discount %)) + (Pallets * $25)<br>
+        Dropship Cost = Orders * ($4.50 Supplier Handling + Base Shipping * 1.15)
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>When does switching from self-fulfillment to a 3PL make financial sense?</h3>
+          <p>Most ecommerce brands break even on a 3PL between 300 and 500 orders per month. At that volume, 3PL bulk carrier discounts (10%–25% off shipping) and saved packing labor offset pick-and-pack and pallet storage fees.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What are typical 3PL pick-and-pack and storage fees?</h3>
+          <p>Standard US 3PLs charge $2.50 to $4.00 for the first item picked, $0.50 to $1.00 per additional unit, $0.75 to $1.50 for packaging/dunnage, and $15 to $35 per pallet per month for warehouse storage.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does dimensional weight (DIM weight) affect shipping costs?</h3>
+          <p>Carriers bill whichever is greater: actual weight or dimensional weight (L &times; W &times; H / 139). Oversized boxes can double your postage bill, which is why right-sized poly mailers or 3PL box optimization saves $1 to $3 per order.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is dropshipping cheaper than 3PL fulfillment?</h3>
+          <p>Dropshipping removes upfront inventory and storage fees, but suppliers typically charge higher per-unit product prices and $4 to $8+ in individual e-packet/handling fees, eroding gross margin at scale.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-tools"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StackMargin</strong> — Practical financial &amp; SaaS calculators.</div>
+      <div>US baseline 3PL pick-and-pack and pallet storage assumptions.</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/core.js"></script>
+  <script>
+    (function () {
+      var SM = window.StackMargin;
+      var ordersEl = document.getElementById("monthly-orders");
+      var unitsEl = document.getElementById("units-order");
+      var shipEl = document.getElementById("base-shipping");
+      var discEl = document.getElementById("threepl-discount");
+      var palletsEl = document.getElementById("pallets");
+      var laborEl = document.getElementById("labor-rate");
+
+      var resLowestCost = document.getElementById("res-lowest-cost");
+      var resLowestName = document.getElementById("res-lowest-name");
+      var resPerOrder = document.getElementById("res-per-order");
+      var resAnnualSavings = document.getElementById("res-annual-savings");
+      var resSavingsSub = document.getElementById("res-savings-sub");
+      var resLaborHrs = document.getElementById("res-labor-hrs");
+      var tableBody = document.getElementById("fulfillment-table-body");
+
+      function calculate() {
+        var orders = SM.clampMin(SM.safeNumber(ordersEl.value, 1), 1);
+        var units = SM.clampMin(SM.safeNumber(unitsEl.value, 1), 1);
+        var baseShip = SM.clampMin(SM.safeNumber(shipEl.value, 0), 0);
+        var discPct = Math.min(50, SM.clampMin(SM.safeNumber(discEl.value, 0), 0)) / 100;
+        var pallets = SM.clampMin(SM.safeNumber(palletsEl.value, 0), 0);
+        var laborRate = SM.clampMin(SM.safeNumber(laborEl.value, 0), 0);
+
+        var extraUnits = Math.max(0, units - 1);
+        var packingHours = orders * 0.1;
+
+        var inHousePickPack = orders * ((laborRate * 0.1) + 1.10);
+        var inHouseShipStore = orders * baseShip;
+
+        var threePlPickPack = orders * (3.00 + extraUnits * 0.75 + 0.85);
+        var threePlShipStore = (orders * baseShip * (1 - discPct)) + (pallets * 25);
+
+        var dropPickPack = orders * 4.50;
+        var dropShipStore = orders * (baseShip * 1.15);
+
+        var results = [
+          {
+            name: "3PL Warehouse",
+            pickPack: threePlPickPack,
+            shipStore: threePlShipStore,
+            total: threePlPickPack + threePlShipStore
+          },
+          {
+            name: "In-House Self-Fulfillment",
+            pickPack: inHousePickPack,
+            shipStore: inHouseShipStore,
+            total: inHousePickPack + inHouseShipStore
+          },
+          {
+            name: "Dropshipping (Supplier Direct)",
+            pickPack: dropPickPack,
+            shipStore: dropShipStore,
+            total: dropPickPack + dropShipStore
+          }
+        ];
+
+        results.sort(function (a, b) {
+          return a.total - b.total;
+        });
+
+        var lowest = results[0];
+        var highest = results[results.length - 1];
+        var annualSavings = Math.max(0, (highest.total - lowest.total) * 12);
+
+        resLowestCost.textContent = SM.formatCurrency(lowest.total, "USD", 0);
+        resLowestName.textContent = lowest.name;
+        resPerOrder.textContent = SM.formatCurrency(lowest.total / orders, "USD", 2);
+        resAnnualSavings.textContent = SM.formatCurrency(annualSavings, "USD", 0);
+        resSavingsSub.textContent = highest.name.split(" ")[0] + " vs. " + lowest.name.split(" ")[0];
+        resLaborHrs.textContent = SM.formatNumber(Math.round(packingHours)) + " hrs";
+
+        tableBody.innerHTML = results
+          .map(function (r, idx) {
+            var isWinner = idx === 0;
+            return (
+              '<tr class="' + (isWinner ? "winner-row" : "") + '">' +
+              "<td>" + r.name + (isWinner ? '<span class="winner-badge">Lowest Cost</span>' : "") + "</td>" +
+              "<td>" + SM.formatCurrency(r.pickPack, "USD", 0) + "</td>" +
+              "<td>" + SM.formatCurrency(r.shipStore, "USD", 0) + "</td>" +
+              "<td>" + SM.formatCurrency(r.total / orders, "USD", 2) + "</td>" +
+              "<td>" + SM.formatCurrency(r.total, "USD", 0) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        var contextMsg = "At " + SM.formatNumber(orders) + " orders/month, " + lowest.name + " keeps fulfillment at " + SM.formatCurrency(lowest.total / orders, "USD", 2) + "/order.";
+        SM.renderMonetization("monetization-cta", "ecommerce-platforms", contextMsg);
+      }
+
+      [ordersEl, unitsEl, shipEl, discEl, palletsEl, laborEl].forEach(function (el) {
+        el.addEventListener("input", calculate);
+      });
+
+      calculate();
+      SM.renderRelatedTools("related-tools", "fulfillment-cost-calculator");
+    })();
+  </script>
+</body>
+</html>
