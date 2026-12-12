@@ -1,0 +1,171 @@
+{
+  "site": {
+    "name": "StackMargin",
+    "baseUrl": "https://stackmargin.netlify.app",
+    "disclosureText": "Transparency note: StackMargin may earn a commission when you sign up through partner links below, at no extra cost to you."
+  },
+  "adSlots": {
+    "enabled": false,
+    "provider": "carbon",
+    "serveId": "",
+    "placement": ""
+  },
+  "categories": {
+    "payment-processors": {
+      "ctaHeading": "Lower Your Payment Processing Fees",
+      "ctaSubheading": "Switch or split volume to keep more of every invoice and checkout.",
+      "offers": [
+        {
+          "id": "wise-business",
+          "name": "Wise Business",
+          "badge": "Lowest FX & Wire Fees",
+          "isWinner": true,
+          "tagline": "Mid-market exchange rate with local bank details in 9+ currencies.",
+          "pricingSummary": "0% incoming local transfers; ~0.33%–0.6% FX conversion",
+          "bestFor": "International invoices, B2B retainers & multi-currency payouts",
+          "ctaLabel": "Explore Wise Business",
+          "url": "https://wise.com/business/?ref=stackmargin-placeholder",
+          "rel": "sponsored noopener noreferrer"
+        },
+        {
+          "id": "helcim",
+          "name": "Helcim",
+          "badge": "Best for High Volume",
+          "isWinner": false,
+          "tagline": "Interchange-plus pricing that drops automatically as monthly volume grows.",
+          "pricingSummary": "Interchange + 0.40% + $0.08 (in-person) / 0.50% + $0.25 (online)",
+          "bestFor": "US & Canadian businesses processing $10,000+/month",
+          "ctaLabel": "View Helcim Pricing",
+          "url": "https://www.helcim.com/?ref=stackmargin-placeholder",
+          "rel": "sponsored noopener noreferrer"
+        },
+        {
+          "id": "stripe",
+          "name": "Stripe",
+          "badge": "Best Developer & SaaS",
+          "isWinner": false,
+          "tagline": "Industry-standard checkout, subscriptions, and global payment APIs.",
+          "pricingSummary": "2.9% + $0.30 per domestic card; +1.5% international, +1% FX",
+          "bestFor": "SaaS subscriptions, online marketplaces & custom checkouts",
+          "ctaLabel": "Visit Stripe",
+          "url": "https://stripe.com/?ref=stackmargin-placeholder",
+          "rel": "sponsored noopener noreferrer"
+        }
+      ]
+    },
+    "ecommerce-platforms": {
+      "ctaHeading": "Protect Your Store Profit Margins",
+      "ctaSubheading": "Choose an ecommerce stack that keeps transaction fees and app bloat low.",
+      "offers": [
+        {
+          "id": "shopify",
+          "name": "Shopify",
+          "badge": "Best All-in-One Store",
+          "isWinner": true,
+          "tagline": "Highest-converting checkout with built-in shipping discounts and Shop Pay.",
+          "pricingSummary": "From $29/mo (annual); 2.9% + $0.30 card rate on Basic",
+          "bestFor": "D2C brands scaling paid ads and physical inventory",
+          "ctaLabel": "Start Shopify Trial",
+          "url": "https://www.shopify.com/?ref=stackmargin-placeholder",
+          "rel": "sponsored noopener noreferrer"
+        },
+        {
+          "id": "hostinger-woo",
+          "name": "Hostinger + WooCommerce",
+          "badge": "Lowest Fixed Cost",
+          "isWinner": false,
+          "tagline": "Zero platform transaction surcharges with managed WordPress hosting.",
+          "pricingSummary": "From ~$3.99/mo hosting + standard gateway fees",
+          "bestFor": "Bootstrapped stores and content-driven SEO brands",
+          "ctaLabel": "View Hostinger Plans",
+          "url": "https://www.hostinger.com/?ref=stackmargin-placeholder",
+          "rel": "sponsored noopener noreferrer"
+        },
+        {
+          "id": "triple-whale",
+          "name": "FreshBooks",
+          "badge": "Track True Net Profit",
+          "isWinner": false,
+          "tagline": "Automated expense tracking, COGS categorization, and tax-ready P&L.",
+          "pricingSummary": "Plans starting around $19/mo with intro discounts",
+          "bestFor": "Founders separating ad spend, COGS, and net profit",
+          "ctaLabel": "Try FreshBooks",
+          "url": "https://www.freshbooks.com/?ref=stackmargin-placeholder",
+          "rel": "sponsored noopener noreferrer"
+        }
+      ]
+    },
+    "freelance-accounting": {
+      "ctaHeading": "Keep More of Your Billable Rate",
+      "ctaSubheading": "Automate invoicing, expense deductions, and low-fee client payments.",
+      "offers": [
+        {
+          "id": "freshbooks-freelance",
+          "name": "FreshBooks",
+          "badge": "Top Pick for Freelancers",
+          "isWinner": true,
+          "tagline": "Time tracking, recurring retainers, automated late reminders, and P&L.",
+          "pricingSummary": "Lite from $19/mo; Plus from $33/mo",
+          "bestFor": "Solo consultants, agencies, and retainer-based freelancers",
+          "ctaLabel": "Try FreshBooks Free",
+          "url": "https://www.freshbooks.com/?ref=stackmargin-placeholder",
+          "rel": "sponsored noopener noreferrer"
+        },
+        {
+          "id": "wise-freelance",
+          "name": "Wise Business",
+          "badge": "Best for Global Clients",
+          "isWinner": false,
+          "tagline": "Receive USD, EUR, and GBP like a local without 3%–5% bank wire markups.",
+          "pricingSummary": "No monthly fee; transparent low conversion fee",
+          "bestFor": "Remote contractors billing international clients",
+          "ctaLabel": "Open Wise Business",
+          "url": "https://wise.com/business/?ref=stackmargin-placeholder",
+          "rel": "sponsored noopener noreferrer"
+        },
+        {
+          "id": "xero",
+          "name": "Xero",
+          "badge": "Best for Growing Agencies",
+          "isWinner": false,
+          "tagline": "Multi-currency accounting with unlimited users on all plans.",
+          "pricingSummary": "Early from $15/mo; Growing from $42/mo",
+          "bestFor": "Multi-person agencies and international LLCs",
+          "ctaLabel": "Explore Xero",
+          "url": "https://www.xero.com/?ref=stackmargin-placeholder",
+          "rel": "sponsored noopener noreferrer"
+        }
+      ]
+    },
+    "email-marketing": {
+      "ctaHeading": "Optimize Your Email Stack Costs",
+      "ctaSubheading": "Compare platforms that maximize deliverability without punishing list growth.",
+      "offers": [
+        {
+          "id": "kit",
+          "name": "Kit (formerly ConvertKit)",
+          "badge": "Best for Creators & SaaS",
+          "isWinner": true,
+          "tagline": "Clean automation, high deliverability, and built-in paid recommendations.",
+          "pricingSummary": "Free up to 10,000 subscribers (basic); Creator from $29/mo",
+          "bestFor": "Newsletters, digital products, and info-businesses",
+          "ctaLabel": "Try Kit",
+          "url": "https://kit.com/?ref=stackmargin-placeholder",
+          "rel": "sponsored noopener noreferrer"
+        },
+        {
+          "id": "activecampaign",
+          "name": "ActiveCampaign",
+          "badge": "Best B2B Automation",
+          "isWinner": false,
+          "tagline": "Deep CRM scoring, conditional workflows, and ecommerce triggers.",
+          "pricingSummary": "Starter from $15/mo (1,000 contacts)",
+          "bestFor": "B2B funnels and lifecycle-driven ecommerce brands",
+          "ctaLabel": "Explore ActiveCampaign",
+          "url": "https://www.activecampaign.com/?ref=stackmargin-placeholder",
+          "rel": "sponsored noopener noreferrer"
+        }
+      ]
+    }
+  }
+}
