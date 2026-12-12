@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newsletter &amp; Podcast Sponsorship CPM Calculator | StackMargin</title>
+  <meta name="description" content="Price newsletter and podcast ad slots accurately using subscriber count, open rates, click-through rates, and B2B/B2C CPM benchmarks.">
+  <link rel="canonical" href="https://stackmargin.netlify.app/sponsorship-cpm-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Newsletter &amp; Podcast Sponsorship CPM Calculator — StackMargin">
+  <meta property="og:description" content="Calculate fair sponsor pricing, effective CPC, and annual sponsorship revenue for newsletters and podcasts.">
+  <meta property="og:url" content="https://stackmargin.netlify.app/sponsorship-cpm-calculator/">
+  <meta property="og:site_name" content="StackMargin">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Newsletter & Podcast Sponsorship CPM Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://stackmargin.netlify.app/sponsorship-cpm-calculator/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a typical CPM for B2B vs. B2C newsletters?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "General B2C newsletters typically charge $15 to $30 CPM per 1,000 opens, while specialized B2B, SaaS, fintech, and developer newsletters command $40 to $90+ CPM."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should newsletter sponsorships be priced on total subscribers or unique opens?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Because Apple Mail Privacy Protection inflates open rates, most experienced sponsors benchmark pricing on verified unique opens (or guaranteed clicks/CPC) rather than raw list size."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a fair Effective CPC for newsletter sponsors?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "B2B sponsors generally target an effective Cost Per Click (CPC) between $2.50 and $7.50 depending on audience seniority and deal size. Pricing your slot so sponsor CPC lands in that range drives high renewal rates."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much can a 25,000-subscriber newsletter earn from sponsorships?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "With a 45% open rate (11,250 opens) and a $45 B2B CPM, a single primary placement prices around $506 per issue. Selling 4 issues per month generates ~$2,025/month ($24,300/year) before secondary placements."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Stack<span>Margin</span></a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/">All Calculators</a>
+        <a href="/payment-fee-calculator/">Payment Fees</a>
+        <a href="/ecommerce-profit-margin-calculator/">Ecommerce Margin</a>
+        <a href="/freelance-rate-calculator/">Freelance Rate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span>Newsletter &amp; Podcast Sponsorship CPM Calculator</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Newsletter &amp; Podcast Sponsorship CPM Calculator</h1>
+      <p>Price newsletter and podcast ad slots using audience reach, open/listen rates, CTR, and B2B/B2C CPM benchmarks.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Calculator">
+      <div class="panel">
+        <h2>Audience &amp; Engagement</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="audience-size">Subscribers / Downloads per Episode</label>
+            <input type="number" id="audience-size" value="25000" min="100" step="500">
+          </div>
+          <div class="form-group">
+            <label for="open-rate">Open / Listen-Through Rate (%)</label>
+            <input type="number" id="open-rate" value="45" min="1" max="100" step="1">
+            <span class="input-hint">Set 100% if entering podcast downloads directly.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ctr">Ad Click-Through Rate (%)</label>
+            <input type="number" id="ctr" value="1.8" min="0.1" max="20" step="0.1">
+            <span class="input-hint">Share of openers/listeners who click the ad.</span>
+          </div>
+          <div class="form-group">
+            <label for="target-cpm">Target CPM ($ per 1,000 Impressions)</label>
+            <input type="number" id="target-cpm" value="45" min="5" step="5">
+            <span class="input-hint">B2C: $15–$30; Niche B2B/SaaS: $40–$90.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="issues-month">Sponsored Issues / Episodes Per Month</label>
+          <input type="number" id="issues-month" value="4" min="1" max="31" step="1">
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Sponsorship Pricing &amp; Revenue</h2>
+        <div class="metric-grid">
+          <div class="metric-card is-winner">
+            <div class="metric-label">Recommended Slot Price</div>
+            <div class="metric-value" id="res-slot-price">$0</div>
+            <div class="metric-sub" id="res-impressions">0 verified impressions</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Effective Sponsor CPC</div>
+            <div class="metric-value" id="res-cpc">$0.00</div>
+            <div class="metric-sub" id="res-clicks">0 est. clicks / slot</div>
+          </div>
+          <div class="metric-card is-warn">
+            <div class="metric-label">Monthly Sponsorship Rev</div>
+            <div class="metric-value" id="res-monthly-rev">$0</div>
+            <div class="metric-sub" id="res-annual-rev">$0 / year</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">4-Pack Bundle Price (-10%)</div>
+            <div class="metric-value" id="res-bundle">$0</div>
+            <div class="metric-sub">Prepaid 4-issue package</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comparison-table" aria-label="CPM Tier Pricing">
+            <thead>
+              <tr>
+                <th>Audience Tier</th>
+                <th>CPM</th>
+                <th>Price / Slot</th>
+                <th>Est. Sponsor CPC</th>
+                <th>Monthly Rev</th>
+              </tr>
+            </thead>
+            <tbody id="cpm-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div id="monetization-cta"></div>
+
+    <section class="content-section">
+      <h2>Methodology &amp; Sponsorship Formulas</h2>
+      <div class="formula-box">
+        Impressions = Subscribers * Open Rate %<br>
+        Slot Price = (Impressions / 1,000) * Target CPM<br>
+        Estimated Clicks = Impressions * Ad CTR %<br>
+        Effective Sponsor CPC = Slot Price / Estimated Clicks
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>What is a typical CPM for B2B vs. B2C newsletters?</h3>
+          <p>General B2C newsletters typically charge $15 to $30 CPM per 1,000 opens, while specialized B2B, SaaS, fintech, and developer newsletters command $40 to $90+ CPM.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Should newsletter sponsorships be priced on total subscribers or unique opens?</h3>
+          <p>Because Apple Mail Privacy Protection inflates open rates, most experienced sponsors benchmark pricing on verified unique opens (or guaranteed clicks/CPC) rather than raw list size.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is a fair Effective CPC for newsletter sponsors?</h3>
+          <p>B2B sponsors generally target an effective Cost Per Click (CPC) between $2.50 and $7.50 depending on audience seniority and deal size. Pricing your slot so sponsor CPC lands in that range drives high renewal rates.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How much can a 25,000-subscriber newsletter earn from sponsorships?</h3>
+          <p>With a 45% open rate (11,250 opens) and a $45 B2B CPM, a single primary placement prices around $506 per issue. Selling 4 issues per month generates ~$2,025/month ($24,300/year) before secondary placements.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-tools"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StackMargin</strong> — Practical financial &amp; SaaS calculators.</div>
+      <div>Use verified unique opens and click tracking when pitching brand sponsors.</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/core.js"></script>
+  <script>
+    (function () {
+      var SM = window.StackMargin;
+      var audEl = document.getElementById("audience-size");
+      var openEl = document.getElementById("open-rate");
+      var ctrEl = document.getElementById("ctr");
+      var cpmEl = document.getElementById("target-cpm");
+      var issuesEl = document.getElementById("issues-month");
+
+      var resSlotPrice = document.getElementById("res-slot-price");
+      var resImpressions = document.getElementById("res-impressions");
+      var resCpc = document.getElementById("res-cpc");
+      var resClicks = document.getElementById("res-clicks");
+      var resMonthlyRev = document.getElementById("res-monthly-rev");
+      var resAnnualRev = document.getElementById("res-annual-rev");
+      var resBundle = document.getElementById("res-bundle");
+      var tableBody = document.getElementById("cpm-table-body");
+
+      function calculate() {
+        var aud = SM.clampMin(SM.safeNumber(audEl.value, 100), 100);
+        var openPct = Math.min(100, SM.clampMin(SM.safeNumber(openEl.value, 1), 1)) / 100;
+        var ctrPct = Math.min(50, SM.clampMin(SM.safeNumber(ctrEl.value, 0.1), 0.1)) / 100;
+        var cpm = SM.clampMin(SM.safeNumber(cpmEl.value, 5), 5);
+        var issues = SM.clampMin(SM.safeNumber(issuesEl.value, 1), 1);
+
+        var impressions = aud * openPct;
+        var clicks = Math.max(1, impressions * ctrPct);
+        var slotPrice = (impressions / 1000) * cpm;
+        var cpc = slotPrice / clicks;
+        var monthlyRev = slotPrice * issues;
+        var bundlePrice = slotPrice * 4 * 0.9;
+
+        resSlotPrice.textContent = SM.formatCurrency(slotPrice, "USD", 0);
+        resImpressions.textContent = SM.formatNumber(Math.round(impressions)) + " verified impressions";
+        resCpc.textContent = SM.formatCurrency(cpc, "USD", 2);
+        resClicks.textContent = SM.formatNumber(Math.round(clicks)) + " est. clicks / slot";
+        resMonthlyRev.textContent = SM.formatCurrency(monthlyRev, "USD", 0);
+        resAnnualRev.textContent = SM.formatCurrency(monthlyRev * 12, "USD", 0) + " / year";
+        resBundle.textContent = SM.formatCurrency(bundlePrice, "USD", 0);
+
+        var benchmarks = [
+          { label: "Broad B2C ($20 CPM)", cpm: 20 },
+          { label: "Mid-Market ($35 CPM)", cpm: 35 },
+          { label: "Niche B2B / SaaS ($50 CPM)", cpm: 50 },
+          { label: "Executive / Fintech ($75 CPM)", cpm: 75 }
+        ];
+
+        tableBody.innerHTML = benchmarks
+          .map(function (b) {
+            var p = (impressions / 1000) * b.cpm;
+            var bCpc = p / clicks;
+            var isClose = Math.abs(b.cpm - cpm) <= 8;
+            return (
+              '<tr class="' + (isClose ? "winner-row" : "") + '">' +
+              "<td>" + b.label + (isClose ? '<span class="winner-badge">Near Target</span>' : "") + "</td>" +
+              "<td>$" + b.cpm + "</td>" +
+              "<td>" + SM.formatCurrency(p, "USD", 0) + "</td>" +
+              "<td>" + SM.formatCurrency(bCpc, "USD", 2) + "</td>" +
+              "<td>" + SM.formatCurrency(p * issues, "USD", 0) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        var contextMsg = "At " + SM.formatNumber(Math.round(impressions)) + " impressions/issue, sponsorships can generate " + SM.formatCurrency(monthlyRev * 12, "USD", 0) + "/year.";
+        SM.renderMonetization("monetization-cta", "email-marketing", contextMsg);
+      }
+
+      [audEl, openEl, ctrEl, cpmEl, issuesEl].forEach(function (el) {
+        el.addEventListener("input", calculate);
+      });
+
+      calculate();
+      SM.renderRelatedTools("related-tools", "sponsorship-cpm-calculator");
+    })();
+  </script>
+</body>
+</html>
