@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Payment Processor for High-Ticket Invoices ($2,000+) | StackMargin</title>
+  <meta name="description" content="Compare Wise Business, ACH, Helcim, Stripe, and PayPal on $2,000 to $25,000+ B2B invoices. See exact fee drag and how to save thousands per year.">
+  <link rel="canonical" href="https://stackmargin.netlify.app/best-payment-processor-high-ticket/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Best Payment Processor for High-Ticket Invoices ($2,000+) — StackMargin">
+  <meta property="og:description" content="Interactive fee comparison for agencies, consultants, and B2B sellers sending $2,000+ invoices.">
+  <meta property="og:url" content="https://stackmargin.netlify.app/best-payment-processor-high-ticket/">
+  <meta property="og:site_name" content="StackMargin">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "High-Ticket Invoice Payment Processor Comparison",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://stackmargin.netlify.app/best-payment-processor-high-ticket/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the cheapest way to get paid on $2,000+ B2B invoices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Local bank rails (ACH in the US, SEPA in Europe, Faster Payments in the UK) via Wise Business or Stripe ACH cost $0 to $5 capped—saving 90%+ compared to 2.9%–3.49% credit card fees."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does Stripe or PayPal cost on a $5,000 invoice?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On a domestic $5,000 card payment, Stripe charges $145.30 (2.9% + $0.30) and PayPal charges $174.99 (3.49% + $0.49). If the client is international with currency conversion, card fees can exceed $270–$390 on a single invoice."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When should you still accept credit cards on high-ticket invoices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When clients insist on corporate Amex points or instant checkout, interchange-plus processors like Helcim (with ACH + card options and volume discounts) keep card fees lower than flat-rate 2.9%–3.5% gateways."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Stack<span>Margin</span></a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/">All Calculators</a>
+        <a href="/payment-fee-calculator/">Payment Fees</a>
+        <a href="/ecommerce-profit-margin-calculator/">Ecommerce Margin</a>
+        <a href="/freelance-rate-calculator/">Freelance Rate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span>Best Payment Processor for High-Ticket Invoices ($2,000+)</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Best Payment Processor for High-Ticket Invoices ($2,000+)</h1>
+      <p>Percentage card fees hurt most on large B2B retainers and consulting invoices. Compare Wise Business, ACH, Helcim, Stripe, and PayPal at your exact invoice size.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Invoice Comparison">
+      <div class="panel">
+        <h2>Your High-Ticket Invoice Profile</h2>
+        <div class="form-group">
+          <label for="invoice-amount">Average Invoice Amount ($)</label>
+          <input type="number" id="invoice-amount" value="5000" min="500" step="500">
+          <span class="input-hint">Test $2,000, $5,000, or $15,000+ client invoices.</span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="invoices-mo">Invoices Per Month</label>
+            <input type="number" id="invoices-mo" value="4" min="1" step="1">
+          </div>
+          <div class="form-group">
+            <label for="cross-border">Cross-Border FX Needed?</label>
+            <select id="cross-border">
+              <option value="no" selected>No — Domestic / Same Currency</option>
+              <option value="yes">Yes — International Currency Conversion</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>High-Ticket Fee Matrix</h2>
+        <div class="metric-grid">
+          <div class="metric-card is-winner">
+            <div class="metric-label">Lowest Fee Per Invoice</div>
+            <div class="metric-value" id="res-best-fee">$0.00</div>
+            <div class="metric-sub" id="res-best-name">Calculating...</div>
+          </div>
+          <div class="metric-card is-warn">
+            <div class="metric-label">Annual Savings vs. PayPal</div>
+            <div class="metric-value" id="res-savings">$0</div>
+            <div class="metric-sub">Switching from standard card checkout</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comparison-table" aria-label="High-Ticket Payment Matrix">
+            <thead>
+              <tr>
+                <th>Processor / Rail</th>
+                <th>Fee / Invoice</th>
+                <th>Monthly Fee</th>
+                <th>Annual Fee</th>
+                <th>Best Use Case</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div id="monetization-cta"></div>
+
+    <section class="content-section">
+      <h2>Verdict: Which Should You Choose?</h2>
+      <ul>
+        <li><strong>Winner for International &amp; Domestic Bank Transfers: Wise Business</strong> — $0 incoming local bank details (USD/EUR/GBP) and ~0.43% mid-market FX when converting currencies.</li>
+        <li><strong>Winner for US/CA Card + ACH Invoices: Helcim</strong> — Interchange-plus card pricing plus low-cost ACH bank payments and automatic volume discounts.</li>
+        <li><strong>Winner for Instant SaaS / Checkout UX: Stripe (with ACH Direct Debit enabled)</strong> — Use Stripe ACH (0.8%, capped at $5) instead of 2.9% cards on $2,000+ invoices.</li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>What is the cheapest way to get paid on $2,000+ B2B invoices?</h3>
+          <p>Local bank rails (ACH in the US, SEPA in Europe, Faster Payments in the UK) via Wise Business or Stripe ACH cost $0 to $5 capped—saving 90%+ compared to 2.9%–3.49% credit card fees.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How much does Stripe or PayPal cost on a $5,000 invoice?</h3>
+          <p>On a domestic $5,000 card payment, Stripe charges $145.30 (2.9% + $0.30) and PayPal charges $174.99 (3.49% + $0.49). If the client is international with currency conversion, card fees can exceed $270–$390 on a single invoice.</p>
+        </div>
+        <div class="faq-item">
+          <h3>When should you still accept credit cards on high-ticket invoices?</h3>
+          <p>When clients insist on corporate Amex points or instant checkout, interchange-plus processors like Helcim (with ACH + card options and volume discounts) keep card fees lower than flat-rate 2.9%–3.5% gateways.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-tools"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StackMargin</strong> — Practical financial &amp; SaaS calculators.</div>
+      <div>Compare B2B invoice rails side by side before sending your next proposal.</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/core.js"></script>
+  <script>
+    (function () {
+      var SM = window.StackMargin;
+      var invEl = document.getElementById("invoice-amount");
+      var countEl = document.getElementById("invoices-mo");
+      var fxEl = document.getElementById("cross-border");
+      var resBestFee = document.getElementById("res-best-fee");
+      var resBestName = document.getElementById("res-best-name");
+      var resSavings = document.getElementById("res-savings");
+      var matrixBody = document.getElementById("matrix-body");
+
+      function calculate() {
+        var inv = SM.clampMin(SM.safeNumber(invEl.value, 500), 100);
+        var count = SM.clampMin(SM.safeNumber(countEl.value, 1), 1);
+        var isFx = fxEl.value === "yes";
+
+        var rows = [
+          {
+            name: "Wise Business (Local Rail / FX)",
+            fee: isFx ? (inv * 0.0043 + 4.5) : 0,
+            use: "Global B2B & multi-currency"
+          },
+          {
+            name: "Stripe ACH Direct Debit (US)",
+            fee: isFx ? (inv * 0.018 + 5) : Math.min(5, inv * 0.008),
+            use: "US domestic ACH ($5 cap)"
+          },
+          {
+            name: "Helcim (Interchange+ Card)",
+            fee: inv * (0.0235 + (isFx ? 0.015 : 0)) + 0.25,
+            use: "US/CA high-volume cards"
+          },
+          {
+            name: "Stripe (Credit Card)",
+            fee: inv * (0.029 + (isFx ? 0.025 : 0)) + 0.30,
+            use: "Global card checkout"
+          },
+          {
+            name: "PayPal (Standard Invoice)",
+            fee: inv * (0.0349 + (isFx ? 0.045 : 0)) + 0.49,
+            use: "Consumer wallet convenience"
+          }
+        ];
+
+        rows.sort(function (a, b) { return a.fee - b.fee; });
+        var best = rows[0];
+        var worst = rows[rows.length - 1];
+        var annualSavings = Math.max(0, (worst.fee - best.fee) * count * 12);
+
+        resBestFee.textContent = SM.formatCurrency(best.fee);
+        resBestName.textContent = best.name;
+        resSavings.textContent = SM.formatCurrency(annualSavings, "USD", 0);
+
+        matrixBody.innerHTML = rows.map(function (r, idx) {
+          var isWin = idx === 0;
+          return (
+            '<tr class="' + (isWin ? "winner-row" : "") + '">' +
+            "<td>" + r.name + (isWin ? '<span class="winner-badge">Best Value</span>' : "") + "</td>" +
+            "<td>" + SM.formatCurrency(r.fee) + "</td>" +
+            "<td>" + SM.formatCurrency(r.fee * count) + "</td>" +
+            "<td>" + SM.formatCurrency(r.fee * count * 12, "USD", 0) + "</td>" +
+            "<td>" + r.use + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        SM.renderMonetization("monetization-cta", "payment-processors", "On " + SM.formatCurrency(inv, "USD", 0) + " invoices, switching to the lowest-cost rail saves " + SM.formatCurrency(annualSavings, "USD", 0) + "/year.");
+      }
+
+      [invEl, countEl].forEach(function (el) { el.addEventListener("input", calculate); });
+      fxEl.addEventListener("change", calculate);
+      calculate();
+      SM.renderRelatedTools("related-tools", "best-payment-processor-high-ticket");
+    })();
+  </script>
+</body>
+</html>
