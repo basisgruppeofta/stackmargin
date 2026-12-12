@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VAT &amp; Sales Tax Reverse Margin Calculator | StackMargin</title>
+  <meta name="description" content="Strip VAT or GST out of tax-inclusive retail prices to find true net revenue, tax liability per unit, gross profit, and wholesale margin.">
+  <link rel="canonical" href="https://stackmargin.netlify.app/vat-reverse-margin-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VAT &amp; Sales Tax Reverse Margin Calculator — StackMargin">
+  <meta property="og:description" content="Calculate net ex-VAT revenue, VAT payable, and true product margin from tax-inclusive retail prices.">
+  <meta property="og:url" content="https://stackmargin.netlify.app/vat-reverse-margin-calculator/">
+  <meta property="og:site_name" content="StackMargin">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VAT & Sales Tax Reverse Margin Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://stackmargin.netlify.app/vat-reverse-margin-calculator/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you remove VAT from a tax-inclusive retail price?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Divide the gross tax-inclusive price by (1 + VAT Rate). For example, at 20% VAT, a $120 retail price has a net ex-VAT revenue of $120 / 1.20 = $100, and $20 in VAT—not $24 (20% of $120)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does VAT shrink ecommerce gross margin so much?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In Europe and the UK (19%–25% VAT), VAT is collected on the full retail price but is never your revenue. If you calculate ROAS or product margin on the gross price instead of the ex-VAT net price, you overestimate your margin by 16% to 20%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between margin and markup ex-VAT?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Margin is Gross Profit divided by Net ex-VAT Revenue, while Markup is Gross Profit divided by Landed COGS. A product costing $40 sold for $100 ex-VAT has a 60% gross margin and a 150% markup."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How should I set retail prices across different VAT countries?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Calculate your required Net ex-VAT price first based on landed COGS and target margin, then multiply by (1 + Local VAT Rate) for each market (e.g., 1.19 for Germany, 1.20 for the UK, 1.25 for Denmark/Sweden)."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Stack<span>Margin</span></a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/">All Calculators</a>
+        <a href="/payment-fee-calculator/">Payment Fees</a>
+        <a href="/ecommerce-profit-margin-calculator/">Ecommerce Margin</a>
+        <a href="/freelance-rate-calculator/">Freelance Rate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span>VAT &amp; Sales Tax Reverse Margin Calculator</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>VAT &amp; Sales Tax Reverse Margin Calculator</h1>
+      <p>Strip VAT or GST out of tax-inclusive retail prices to find true net ex-tax revenue, tax liability, and real product profit margin.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Calculator">
+      <div class="panel">
+        <h2>Price &amp; Tax Inputs</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gross-price">Tax-Inclusive Retail Price ($)</label>
+            <input type="number" id="gross-price" value="120" min="0" step="1">
+            <span class="input-hint">Price paid by the customer at checkout.</span>
+          </div>
+          <div class="form-group">
+            <label for="vat-rate">VAT / GST Rate (%)</label>
+            <input type="number" id="vat-rate" value="20" min="0" max="50" step="0.5">
+            <span class="input-hint">UK 20%, Germany 19%, Nordics 25%, AU 10%.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cogs">Landed COGS Ex-VAT ($)</label>
+            <input type="number" id="cogs" value="38" min="0" step="1">
+            <span class="input-hint">Product + freight + duty excluding reclaimable VAT.</span>
+          </div>
+          <div class="form-group">
+            <label for="monthly-units">Monthly Units Sold</label>
+            <input type="number" id="monthly-units" value="400" min="1" step="25">
+            <span class="input-hint">Used to model monthly VAT liability &amp; profit.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Reverse VAT &amp; Margin Results</h2>
+        <div class="metric-grid">
+          <div class="metric-card is-winner">
+            <div class="metric-label">True Net Revenue / Unit</div>
+            <div class="metric-value" id="res-net-price">$0.00</div>
+            <div class="metric-sub" id="res-vat-unit">$0.00 VAT collected/unit</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">True Gross Margin (Ex-VAT)</div>
+            <div class="metric-value" id="res-true-margin">0.0%</div>
+            <div class="metric-sub" id="res-profit-unit">$0.00 gross profit/unit</div>
+          </div>
+          <div class="metric-card is-warn">
+            <div class="metric-label">Monthly VAT Liability</div>
+            <div class="metric-value" id="res-monthly-vat">$0</div>
+            <div class="metric-sub">Set aside for tax authority</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Monthly Gross Profit</div>
+            <div class="metric-value" id="res-monthly-profit">$0</div>
+            <div class="metric-sub" id="res-markup">0% markup on COGS</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comparison-table" aria-label="VAT Rate Margin Comparison">
+            <thead>
+              <tr>
+                <th>VAT / GST Regime</th>
+                <th>Net Ex-Tax Price</th>
+                <th>Tax / Unit</th>
+                <th>Gross Profit / Unit</th>
+                <th>True Margin %</th>
+              </tr>
+            </thead>
+            <tbody id="vat-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div id="monetization-cta"></div>
+
+    <section class="content-section">
+      <h2>Methodology &amp; Reverse VAT Formulas</h2>
+      <div class="formula-box">
+        Net Ex-VAT Price = Gross Retail Price / (1 + VAT Rate)<br>
+        VAT Amount = Gross Retail Price - Net Ex-VAT Price<br>
+        Gross Profit = Net Ex-VAT Price - Landed COGS<br>
+        True Gross Margin % = (Gross Profit / Net Ex-VAT Price) * 100
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>How do you remove VAT from a tax-inclusive retail price?</h3>
+          <p>Divide the gross tax-inclusive price by (1 + VAT Rate). For example, at 20% VAT, a $120 retail price has a net ex-VAT revenue of $120 / 1.20 = $100, and $20 in VAT—not $24 (20% of $120).</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why does VAT shrink ecommerce gross margin so much?</h3>
+          <p>In Europe and the UK (19%–25% VAT), VAT is collected on the full retail price but is never your revenue. If you calculate ROAS or product margin on the gross price instead of the ex-VAT net price, you overestimate your margin by 16% to 20%.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the difference between margin and markup ex-VAT?</h3>
+          <p>Margin is Gross Profit divided by Net ex-VAT Revenue, while Markup is Gross Profit divided by Landed COGS. A product costing $40 sold for $100 ex-VAT has a 60% gross margin and a 150% markup.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How should I set retail prices across different VAT countries?</h3>
+          <p>Calculate your required Net ex-VAT price first based on landed COGS and target margin, then multiply by (1 + Local VAT Rate) for each market (e.g., 1.19 for Germany, 1.20 for the UK, 1.25 for Denmark/Sweden).</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-tools"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StackMargin</strong> — Practical financial &amp; SaaS calculators.</div>
+      <div>Always verify local VAT/GST registration thresholds with your accountant.</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/core.js"></script>
+  <script>
+    (function () {
+      var SM = window.StackMargin;
+      var grossEl = document.getElementById("gross-price");
+      var vatEl = document.getElementById("vat-rate");
+      var cogsEl = document.getElementById("cogs");
+      var unitsEl = document.getElementById("monthly-units");
+
+      var resNetPrice = document.getElementById("res-net-price");
+      var resVatUnit = document.getElementById("res-vat-unit");
+      var resTrueMargin = document.getElementById("res-true-margin");
+      var resProfitUnit = document.getElementById("res-profit-unit");
+      var resMonthlyVat = document.getElementById("res-monthly-vat");
+      var resMonthlyProfit = document.getElementById("res-monthly-profit");
+      var resMarkup = document.getElementById("res-markup");
+      var tableBody = document.getElementById("vat-table-body");
+
+      function calcForRate(gross, ratePct, cogs) {
+        var r = Math.max(0, ratePct / 100);
+        var net = gross / (1 + r);
+        var tax = gross - net;
+        var profit = net - cogs;
+        var margin = net > 0 ? (profit / net) * 100 : 0;
+        return { net: net, tax: tax, profit: profit, margin: margin };
+      }
+
+      function calculate() {
+        var gross = SM.clampMin(SM.safeNumber(grossEl.value, 0), 0);
+        var vatPct = Math.min(50, SM.clampMin(SM.safeNumber(vatEl.value, 0), 0));
+        var cogs = SM.clampMin(SM.safeNumber(cogsEl.value, 0), 0);
+        var units = SM.clampMin(SM.safeNumber(unitsEl.value, 1), 1);
+
+        var cur = calcForRate(gross, vatPct, cogs);
+        var markup = cogs > 0 ? (cur.profit / cogs) * 100 : 0;
+
+        resNetPrice.textContent = SM.formatCurrency(cur.net);
+        resVatUnit.textContent = SM.formatCurrency(cur.tax) + " VAT collected/unit";
+        resTrueMargin.textContent = SM.formatPercent(cur.margin, 1);
+        resProfitUnit.textContent = SM.formatCurrency(cur.profit) + " gross profit/unit";
+        resMonthlyVat.textContent = SM.formatCurrency(cur.tax * units, "USD", 0);
+        resMonthlyProfit.textContent = SM.formatCurrency(cur.profit * units, "USD", 0);
+        resMarkup.textContent = Math.round(markup) + "% markup on COGS";
+
+        var regimes = [
+          { label: "0% (Export / Zero-Rated)", rate: 0 },
+          { label: "10% GST (Australia)", rate: 10 },
+          { label: "19% VAT (Germany)", rate: 19 },
+          { label: "20% VAT (UK / France)", rate: 20 },
+          { label: "25% VAT (Denmark / Sweden)", rate: 25 }
+        ];
+
+        tableBody.innerHTML = regimes
+          .map(function (reg) {
+            var d = calcForRate(gross, reg.rate, cogs);
+            var isMatch = Math.abs(reg.rate - vatPct) < 0.6;
+            return (
+              '<tr class="' + (isMatch ? "winner-row" : "") + '">' +
+              "<td>" + reg.label + (isMatch ? '<span class="winner-badge">Selected</span>' : "") + "</td>" +
+              "<td>" + SM.formatCurrency(d.net) + "</td>" +
+              "<td>" + SM.formatCurrency(d.tax) + "</td>" +
+              "<td>" + SM.formatCurrency(d.profit) + "</td>" +
+              "<td>" + SM.formatPercent(d.margin, 1) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        var contextMsg = "At " + vatPct + "% VAT, you must set aside " + SM.formatCurrency(cur.tax * units, "USD", 0) + "/mo for tax filings. Automate VAT tracking with clean accounting.";
+        SM.renderMonetization("monetization-cta", "freelance-accounting", contextMsg);
+      }
+
+      [grossEl, vatEl, cogsEl, unitsEl].forEach(function (el) {
+        el.addEventListener("input", calculate);
+      });
+
+      calculate();
+      SM.renderRelatedTools("related-tools", "vat-reverse-margin-calculator");
+    })();
+  </script>
+</body>
+</html>
