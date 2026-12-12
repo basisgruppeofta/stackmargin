@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaaS Churn, LTV &amp; MRR Growth Calculator | StackMargin</title>
+  <meta name="description" content="Model how monthly SaaS churn impacts Customer Lifetime Value (LTV), CAC payback period, LTV:CAC ratio, and 12-month ARR trajectory.">
+  <link rel="canonical" href="https://stackmargin.netlify.app/saas-churn-ltv-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SaaS Churn, LTV &amp; MRR Growth Calculator — StackMargin">
+  <meta property="og:description" content="Calculate SaaS LTV, CAC payback, and 12-month ARR impact of reducing monthly churn.">
+  <meta property="og:url" content="https://stackmargin.netlify.app/saas-churn-ltv-calculator/">
+  <meta property="og:site_name" content="StackMargin">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SaaS Churn, LTV & MRR Growth Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://stackmargin.netlify.app/saas-churn-ltv-calculator/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is SaaS Customer Lifetime Value (LTV) calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Gross-margin-adjusted SaaS LTV equals (Average Revenue Per Account × Gross Margin %) divided by Monthly Churn Rate %. For example, a $99/month plan with 80% gross margin and 4% monthly churn has an LTV of ($99 × 0.80) / 0.04 = $1,980."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a healthy LTV:CAC ratio and CAC payback period for SaaS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most B2B SaaS benchmarks target an LTV:CAC ratio of 3:1 or higher and a CAC payback period under 12 months. Bootstrapped SaaS companies often aim for payback under 6 months to fund growth from cash flow."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does reducing monthly churn by 1%–2% matter so much for ARR?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Monthly churn compounds every month. At 5% monthly churn, you lose 46% of your starting cohort within 12 months. Reducing churn to 3% retains 69% of the cohort and lifts both LTV and 12-month ARR without spending an extra dollar on acquisition."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What causes involuntary SaaS churn and how do you reduce it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Involuntary churn (failed credit cards, expired cards, cross-border declines) typically accounts for 20% to 40% of total SaaS churn. Smart dunning retries, card updater tools, and low-friction payment rails significantly cut failed renewals."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Stack<span>Margin</span></a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/">All Calculators</a>
+        <a href="/payment-fee-calculator/">Payment Fees</a>
+        <a href="/ecommerce-profit-margin-calculator/">Ecommerce Margin</a>
+        <a href="/freelance-rate-calculator/">Freelance Rate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span>SaaS Churn, LTV &amp; MRR Growth Calculator</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>SaaS Churn, LTV &amp; MRR Growth Calculator</h1>
+      <p>Model how monthly customer churn affects your gross-margin LTV, CAC payback period, LTV:CAC ratio, and 12-month ARR trajectory.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Calculator">
+      <div class="panel">
+        <h2>SaaS Unit Economics</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="current-mrr">Current MRR ($)</label>
+            <input type="number" id="current-mrr" value="15000" min="0" step="500">
+            <span class="input-hint">Starting Monthly Recurring Revenue.</span>
+          </div>
+          <div class="form-group">
+            <label for="arpa">ARPA ($ / Month)</label>
+            <input type="number" id="arpa" value="99" min="1" step="5">
+            <span class="input-hint">Average monthly revenue per account.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="churn-rate">Monthly Churn Rate (%)</label>
+            <input type="number" id="churn-rate" value="4.0" min="0.1" max="50" step="0.1">
+            <span class="input-hint">Logo/MRR churn per month (typical: 2%–6%).</span>
+          </div>
+          <div class="form-group">
+            <label for="new-customers">New Customers / Month</label>
+            <input type="number" id="new-customers" value="20" min="0" step="1">
+            <span class="input-hint">New paying accounts added each month.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gross-margin">Gross Margin (%)</label>
+            <input type="number" id="gross-margin" value="80" min="1" max="100" step="1">
+            <span class="input-hint">Revenue minus hosting, support &amp; payment fees.</span>
+          </div>
+          <div class="form-group">
+            <label for="cac">Customer Acquisition Cost ($)</label>
+            <input type="number" id="cac" value="350" min="0" step="10">
+            <span class="input-hint">Blended CAC per new paying customer.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>LTV, Payback &amp; 12-Month ARR</h2>
+        <div class="metric-grid">
+          <div class="metric-card is-winner">
+            <div class="metric-label">Customer LTV (Gross Profit)</div>
+            <div class="metric-value" id="res-ltv">$0</div>
+            <div class="metric-sub" id="res-lifespan">0.0 months avg lifespan</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">LTV : CAC Ratio</div>
+            <div class="metric-value" id="res-ltv-cac">0.0x</div>
+            <div class="metric-sub" id="res-ltv-cac-note">Target: 3.0x+</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">CAC Payback Period</div>
+            <div class="metric-value" id="res-payback">0.0 mo</div>
+            <div class="metric-sub">Months to recover CAC</div>
+          </div>
+          <div class="metric-card is-warn">
+            <div class="metric-label">12-Month Projected ARR</div>
+            <div class="metric-value" id="res-arr-12m">$0</div>
+            <div class="metric-sub" id="res-mrr-12m">$0 MRR in Month 12</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comparison-table" aria-label="Churn Reduction Sensitivity">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Monthly Churn</th>
+                <th>Customer LTV</th>
+                <th>LTV : CAC</th>
+                <th>12-Mo ARR</th>
+              </tr>
+            </thead>
+            <tbody id="saas-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div id="monetization-cta"></div>
+
+    <section class="content-section">
+      <h2>Methodology &amp; SaaS Formulas</h2>
+      <p>Every metric above updates live using standard B2B SaaS unit-economics formulas:</p>
+      <div class="formula-box">
+        Avg Customer Lifespan (Months) = 1 / Monthly Churn Rate<br>
+        Gross-Margin LTV = (ARPA * Gross Margin %) / Monthly Churn Rate<br>
+        CAC Payback (Months) = CAC / (ARPA * Gross Margin %)<br>
+        MRR(t+1) = MRR(t) * (1 - Monthly Churn Rate) + (New Customers * ARPA)
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>How is SaaS Customer Lifetime Value (LTV) calculated?</h3>
+          <p>Gross-margin-adjusted SaaS LTV equals (Average Revenue Per Account &times; Gross Margin %) divided by Monthly Churn Rate %. For example, a $99/month plan with 80% gross margin and 4% monthly churn has an LTV of ($99 &times; 0.80) / 0.04 = $1,980.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is a healthy LTV:CAC ratio and CAC payback period for SaaS?</h3>
+          <p>Most B2B SaaS benchmarks target an LTV:CAC ratio of 3:1 or higher and a CAC payback period under 12 months. Bootstrapped SaaS companies often aim for payback under 6 months to fund growth from cash flow.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why does reducing monthly churn by 1%–2% matter so much for ARR?</h3>
+          <p>Monthly churn compounds every month. At 5% monthly churn, you lose 46% of your starting cohort within 12 months. Reducing churn to 3% retains 69% of the cohort and lifts both LTV and 12-month ARR without spending an extra dollar on acquisition.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What causes involuntary SaaS churn and how do you reduce it?</h3>
+          <p>Involuntary churn (failed credit cards, expired cards, cross-border declines) typically accounts for 20% to 40% of total SaaS churn. Smart dunning retries, card updater tools, and low-friction payment rails significantly cut failed renewals.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-tools"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StackMargin</strong> — Practical financial &amp; SaaS calculators.</div>
+      <div>Assumes constant monthly acquisition and logo churn for 12-month projection.</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/core.js"></script>
+  <script>
+    (function () {
+      var SM = window.StackMargin;
+      var mrrEl = document.getElementById("current-mrr");
+      var arpaEl = document.getElementById("arpa");
+      var churnEl = document.getElementById("churn-rate");
+      var newCustEl = document.getElementById("new-customers");
+      var gmEl = document.getElementById("gross-margin");
+      var cacEl = document.getElementById("cac");
+
+      var resLtv = document.getElementById("res-ltv");
+      var resLifespan = document.getElementById("res-lifespan");
+      var resLtvCac = document.getElementById("res-ltv-cac");
+      var resLtvCacNote = document.getElementById("res-ltv-cac-note");
+      var resPayback = document.getElementById("res-payback");
+      var resArr12m = document.getElementById("res-arr-12m");
+      var resMrr12m = document.getElementById("res-mrr-12m");
+      var tableBody = document.getElementById("saas-table-body");
+
+      function simulateScenario(mrr, arpa, churnPct, newCust, gmPct, cac) {
+        var churn = Math.max(0.001, churnPct / 100);
+        var gm = Math.max(0.01, gmPct / 100);
+        var monthlyGp = arpa * gm;
+        var lifespan = 1 / churn;
+        var ltv = monthlyGp / churn;
+        var ltvCac = cac > 0 ? ltv / cac : 0;
+        var payback = monthlyGp > 0 ? cac / monthlyGp : 0;
+
+        var simMrr = mrr;
+        var newMrr = newCust * arpa;
+        for (var m = 0; m < 12; m++) {
+          simMrr = simMrr * (1 - churn) + newMrr;
+        }
+
+        return {
+          churnPct: churn * 100,
+          lifespan: lifespan,
+          ltv: ltv,
+          ltvCac: ltvCac,
+          payback: payback,
+          mrr12m: simMrr,
+          arr12m: simMrr * 12
+        };
+      }
+
+      function calculate() {
+        var mrr = SM.clampMin(SM.safeNumber(mrrEl.value, 0), 0);
+        var arpa = SM.clampMin(SM.safeNumber(arpaEl.value, 1), 1);
+        var churnPct = Math.min(50, SM.clampMin(SM.safeNumber(churnEl.value, 0.1), 0.1));
+        var newCust = SM.clampMin(SM.safeNumber(newCustEl.value, 0), 0);
+        var gmPct = Math.min(100, SM.clampMin(SM.safeNumber(gmEl.value, 1), 1));
+        var cac = SM.clampMin(SM.safeNumber(cacEl.value, 0), 0);
+
+        var base = simulateScenario(mrr, arpa, churnPct, newCust, gmPct, cac);
+        var minus1 = simulateScenario(mrr, arpa, Math.max(0.2, churnPct - 1.0), newCust, gmPct, cac);
+        var minus2 = simulateScenario(mrr, arpa, Math.max(0.2, churnPct - 2.0), newCust, gmPct, cac);
+
+        resLtv.textContent = SM.formatCurrency(base.ltv, "USD", 0);
+        resLifespan.textContent = base.lifespan.toFixed(1) + " months avg lifespan";
+        resLtvCac.textContent = cac > 0 ? base.ltvCac.toFixed(1) + "x" : "N/A";
+        resLtvCacNote.textContent = cac > 0 ? (base.ltvCac >= 3 ? "Healthy (3.0x+)" : "Below 3.0x target") : "Enter CAC above";
+        resPayback.textContent = cac > 0 ? base.payback.toFixed(1) + " mo" : "0.0 mo";
+        resArr12m.textContent = SM.formatCurrency(base.arr12m, "USD", 0);
+        resMrr12m.textContent = SM.formatCurrency(base.mrr12m, "USD", 0) + " MRR in Month 12";
+
+        var scenarios = [
+          { label: "Current Churn", data: base, isBest: false },
+          { label: "-1.0% Churn (Dunning)", data: minus1, isBest: false },
+          { label: "-2.0% Churn (Retention)", data: minus2, isBest: true }
+        ];
+
+        tableBody.innerHTML = scenarios
+          .map(function (s) {
+            return (
+              '<tr class="' + (s.isBest ? "winner-row" : "") + '">' +
+              "<td>" + s.label + (s.isBest ? '<span class="winner-badge">Best ARR</span>' : "") + "</td>" +
+              "<td>" + SM.formatPercent(s.data.churnPct, 1) + "</td>" +
+              "<td>" + SM.formatCurrency(s.data.ltv, "USD", 0) + "</td>" +
+              "<td>" + (cac > 0 ? s.data.ltvCac.toFixed(1) + "x" : "N/A") + "</td>" +
+              "<td>" + SM.formatCurrency(s.data.arr12m, "USD", 0) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        var arrGain = Math.max(0, minus2.arr12m - base.arr12m);
+        var contextMsg = "Cutting monthly churn by 2% adds " + SM.formatCurrency(arrGain, "USD", 0) + " in 12-month ARR. Lower involuntary churn with reliable subscription billing rails.";
+        SM.renderMonetization("monetization-cta", "payment-processors", contextMsg);
+      }
+
+      [mrrEl, arpaEl, churnEl, newCustEl, gmEl, cacEl].forEach(function (el) {
+        el.addEventListener("input", calculate);
+      });
+
+      calculate();
+      SM.renderRelatedTools("related-tools", "saas-churn-ltv-calculator");
+    })();
+  </script>
+</body>
+</html>
