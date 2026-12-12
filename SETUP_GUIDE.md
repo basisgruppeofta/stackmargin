@@ -1,13 +1,8 @@
 # StackMargin — Din Komplette Operationsmanual (`SETUP_GUIDE.md`)
 
 > ## Live Status & Næste Skridt for dig lige nu
-> **Aktuel fase:** Fase 0–3 gennemført lokalt (Strategi, arkitektur, `monetization.json` og de første 5 høj-konverterende beregnere er bygget og testet).
-> **Bemærk om Git:** `git` var ikke installeret i terminalen under opsætningen, så koden ligger klar lokalt i din projektmappe og skal pushes til GitHub én gang, før automation og Netlify kan køre automatisk.
->
-> **Dine 3 konkrete handlinger lige nu:**
-> 1. **Opret GitHub-repo & push koden:** Brug GitHub Desktop (eller installer Git) til at uploade mappen `stackmargin` til et nyt privat eller offentligt GitHub-repository.
-> 2. **Sæt gratis hosting op på Netlify (5 min):** Forbind dit nye GitHub-repo til Netlify (se trin 3 nedenfor), så siden kommer live på internettet.
-> 3. **Indsend `sitemap.xml` til Google Search Console:** Verificer dit Netlify-domæne i Google Search Console, så Google begynder at indeksere dine første 5 beregnere med det samme.
+> **Aktuel fase:** Stage 1 fuldført og live! Alle 15 beregnere i Stage 1 er bygget, deployet på `https://stackmargin.netlify.app/` og indsendt til Google Search Console.
+> **Næste fase:** Ansøg om affiliate-programmer og indsæt dine links i `/config/monetization.json`, eller byg Stage 2-sammenligningssiderne fra `ROADMAP.md`.
 
 ---
 
