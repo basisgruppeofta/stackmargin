@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>International Wire &amp; FX Fee Calculator (Bank Wire vs Wise vs Payoneer) | StackMargin</title>
+  <meta name="description" content="Compare hidden FX markups and SWIFT wire fees across Traditional Bank Wires, Wise Business, Payoneer, and PayPal. See your exact monthly and annual cross-border savings.">
+  <link rel="canonical" href="https://stackmargin.netlify.app/international-wire-fee-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="International Wire &amp; FX Fee Calculator — StackMargin">
+  <meta property="og:description" content="Calculate true cross-border transfer costs including SWIFT fees and hidden exchange rate markups.">
+  <meta property="og:url" content="https://stackmargin.netlify.app/international-wire-fee-calculator/">
+  <meta property="og:site_name" content="StackMargin">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "International Wire & FX Fee Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://stackmargin.netlify.app/international-wire-fee-calculator/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why do traditional bank wires cost more than the advertised wire fee?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most commercial banks advertise a $25 to $50 outgoing wire fee, but the largest cost is hidden inside a 2.5% to 5.0% exchange rate markup above the mid-market rate, plus $15 to $30 in intermediary SWIFT correspondent fees."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does Wise Business save compared to a bank wire?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Wise Business uses the real mid-market exchange rate with a transparent conversion fee typically between 0.33% and 0.65% for major currencies (USD, EUR, GBP). On $20,000/month in cross-border invoices, switching from a 3.5% bank markup saves roughly $7,000+ per year."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between SWIFT and local payment rails?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SWIFT routes international wires through one or more correspondent banks, each potentially deducting lifting fees. Local payment rails (ACH, SEPA, Faster Payments) settle domestically for free or a few dollars when using multi-currency accounts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When is Payoneer better than PayPal for international payments?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Payoneer typically charges up to 2% for currency conversion or local bank withdrawals, whereas PayPal cross-border payments often combine a 1.5% international fee with a 3% to 4% FX spread."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Stack<span>Margin</span></a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/">All Calculators</a>
+        <a href="/payment-fee-calculator/">Payment Fees</a>
+        <a href="/ecommerce-profit-margin-calculator/">Ecommerce Margin</a>
+        <a href="/freelance-rate-calculator/">Freelance Rate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span>International Wire &amp; FX Fee Calculator</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>International Wire &amp; FX Fee Calculator</h1>
+      <p>Uncover hidden exchange rate markups and SWIFT wire fees. Compare Traditional Bank Wires against Wise Business, Payoneer, and PayPal on cross-border invoices and supplier payouts.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Calculator">
+      <div class="panel">
+        <h2>Transfer &amp; Bank Assumptions</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="transfer-amount">Transfer / Invoice Amount ($)</label>
+            <input type="number" id="transfer-amount" value="5000" min="1" step="100">
+            <span class="input-hint">Size of each cross-border invoice or payout.</span>
+          </div>
+          <div class="form-group">
+            <label for="transfers-month">Transfers Per Month</label>
+            <input type="number" id="transfers-month" value="4" min="1" step="1">
+            <span class="input-hint">Monthly frequency of international transfers.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="corridor">Currency Corridor</label>
+          <select id="corridor">
+            <option value="major" selected>Major Currencies (USD, EUR, GBP)</option>
+            <option value="regional">Regional Currencies (CAD, AUD, SGD, SEK)</option>
+            <option value="emerging">Emerging / Exotic Corridors</option>
+          </select>
+          <span class="input-hint">Major corridors have the tightest FX spreads.</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bank-fx-markup">Bank FX Spread Markup (%)</label>
+            <input type="number" id="bank-fx-markup" value="3.5" min="0" max="15" step="0.1">
+            <span class="input-hint">Typical retail/business bank spread: 2.5%–4.5%.</span>
+          </div>
+          <div class="form-group">
+            <label for="bank-wire-fee">Bank SWIFT + Intermediary Fee ($)</label>
+            <input type="number" id="bank-wire-fee" value="40" min="0" step="5">
+            <span class="input-hint">Outgoing wire ($25–$45) + intermediary fee.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Cross-Border Cost Breakdown</h2>
+        <div class="metric-grid">
+          <div class="metric-card is-winner">
+            <div class="metric-label">Lowest Monthly Cost</div>
+            <div class="metric-value" id="res-lowest-monthly">$0.00</div>
+            <div class="metric-sub" id="res-lowest-name">Calculating...</div>
+          </div>
+          <div class="metric-card is-warn">
+            <div class="metric-label">Annual Savings vs. Bank</div>
+            <div class="metric-value" id="res-annual-savings">$0</div>
+            <div class="metric-sub" id="res-savings-sub">Switching from SWIFT wire</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Bank Cost Per Transfer</div>
+            <div class="metric-value" id="res-bank-per-tx">$0.00</div>
+            <div class="metric-sub" id="res-bank-eff">0.0% effective drag</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Monthly Transfer Volume</div>
+            <div class="metric-value" id="res-monthly-vol">$0</div>
+            <div class="metric-sub" id="res-annual-vol">$0 / year</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comparison-table" aria-label="Cross-Border Provider Comparison">
+            <thead>
+              <tr>
+                <th>Provider</th>
+                <th>Per Transfer</th>
+                <th>Monthly Cost</th>
+                <th>Effective %</th>
+                <th>Annual Cost</th>
+              </tr>
+            </thead>
+            <tbody id="wire-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div id="monetization-cta"></div>
+
+    <section class="content-section">
+      <h2>Methodology &amp; FX Cost Formulas</h2>
+      <p>The true cost of an international transfer is the sum of explicit fixed wire fees and the implicit FX spread (the gap between the provider's exchange rate and the mid-market rate):</p>
+      <div class="formula-box">
+        Per-Transfer Cost = Fixed Wire / Local Fee + (Transfer Amount * FX Markup %)<br>
+        Monthly Cost = Per-Transfer Cost * Transfers Per Month<br>
+        Effective Fee % = (Per-Transfer Cost / Transfer Amount) * 100
+      </div>
+      <p><strong>Baseline Provider Fee Assumptions:</strong></p>
+      <ul>
+        <li><strong>Wise Business:</strong> ~$4.50 local/low fixed transfer fee + mid-market FX conversion (0.43% major, 0.55% regional, 0.95% emerging corridors).</li>
+        <li><strong>Payoneer:</strong> $0 local receiving + ~2.00% FX conversion/withdrawal spread on cross-border payouts.</li>
+        <li><strong>PayPal (Cross-Border):</strong> $0.49 fixed + 1.50% international fee + 3.00% currency conversion spread (4.50% total percentage drag).</li>
+        <li><strong>Traditional Bank Wire (SWIFT):</strong> Your entered fixed SWIFT/intermediary fee + your bank's FX spread markup.</li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Why do traditional bank wires cost more than the advertised wire fee?</h3>
+          <p>Most commercial banks advertise a $25 to $50 outgoing wire fee, but the largest cost is hidden inside a 2.5% to 5.0% exchange rate markup above the mid-market rate, plus $15 to $30 in intermediary SWIFT correspondent fees.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How much does Wise Business save compared to a bank wire?</h3>
+          <p>Wise Business uses the real mid-market exchange rate with a transparent conversion fee typically between 0.33% and 0.65% for major currencies (USD, EUR, GBP). On $20,000/month in cross-border invoices, switching from a 3.5% bank markup saves roughly $7,000+ per year.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the difference between SWIFT and local payment rails?</h3>
+          <p>SWIFT routes international wires through one or more correspondent banks, each potentially deducting lifting fees. Local payment rails (ACH, SEPA, Faster Payments) settle domestically for free or a few dollars when using multi-currency accounts.</p>
+        </div>
+        <div class="faq-item">
+          <h3>When is Payoneer better than PayPal for international payments?</h3>
+          <p>Payoneer typically charges up to 2% for currency conversion or local bank withdrawals, whereas PayPal cross-border payments often combine a 1.5% international fee with a 3% to 4% FX spread.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="related-tools"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>StackMargin</strong> — Practical financial &amp; SaaS calculators.</div>
+      <div>Rates are baseline estimates; verify exact corridor spreads before executing large transfers.</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/core.js"></script>
+  <script>
+    (function () {
+      var SM = window.StackMargin;
+      var amountEl = document.getElementById("transfer-amount");
+      var countEl = document.getElementById("transfers-month");
+      var corridorEl = document.getElementById("corridor");
+      var bankFxEl = document.getElementById("bank-fx-markup");
+      var bankFeeEl = document.getElementById("bank-wire-fee");
+
+      var resLowestMonthly = document.getElementById("res-lowest-monthly");
+      var resLowestName = document.getElementById("res-lowest-name");
+      var resAnnualSavings = document.getElementById("res-annual-savings");
+      var resSavingsSub = document.getElementById("res-savings-sub");
+      var resBankPerTx = document.getElementById("res-bank-per-tx");
+      var resBankEff = document.getElementById("res-bank-eff");
+      var resMonthlyVol = document.getElementById("res-monthly-vol");
+      var resAnnualVol = document.getElementById("res-annual-vol");
+      var tableBody = document.getElementById("wire-table-body");
+
+      var WISE_CORRIDOR_RATES = {
+        major: 0.0043,
+        regional: 0.0055,
+        emerging: 0.0095
+      };
+
+      function calculate() {
+        var amount = SM.clampMin(SM.safeNumber(amountEl.value, 1), 1);
+        var count = SM.clampMin(SM.safeNumber(countEl.value, 1), 1);
+        var corridor = corridorEl.value || "major";
+        var bankFxPct = SM.clampMin(SM.safeNumber(bankFxEl.value, 0), 0) / 100;
+        var bankWireFee = SM.clampMin(SM.safeNumber(bankFeeEl.value, 0), 0);
+
+        var monthlyVol = amount * count;
+        var wiseFxPct = WISE_CORRIDOR_RATES[corridor] || 0.0043;
+
+        var providers = [
+          { name: "Wise Business", fixed: 4.5, pct: wiseFxPct },
+          { name: "Payoneer (FX Payout)", fixed: 0, pct: 0.02 },
+          { name: "Traditional Bank (SWIFT)", fixed: bankWireFee, pct: bankFxPct },
+          { name: "PayPal (Cross-Border)", fixed: 0.49, pct: 0.045 }
+        ];
+
+        var results = providers.map(function (p) {
+          var perTx = p.fixed + (amount * p.pct);
+          var monthly = perTx * count;
+          var effPct = (perTx / amount) * 100;
+          return {
+            name: p.name,
+            perTx: perTx,
+            monthly: monthly,
+            effPct: effPct,
+            annual: monthly * 12
+          };
+        });
+
+        results.sort(function (a, b) {
+          return a.monthly - b.monthly;
+        });
+
+        var lowest = results[0];
+        var bankRow = results.find(function (r) { return r.name.indexOf("Traditional Bank") === 0; }) || results[results.length - 1];
+        var annualSavingsVsBank = Math.max(0, (bankRow.monthly - lowest.monthly) * 12);
+
+        resLowestMonthly.textContent = SM.formatCurrency(lowest.monthly);
+        resLowestName.textContent = lowest.name + " (" + SM.formatPercent(lowest.effPct, 2) + ")";
+        resAnnualSavings.textContent = SM.formatCurrency(annualSavingsVsBank, "USD", 0);
+        resSavingsSub.textContent = "Bank wire vs. " + lowest.name;
+        resBankPerTx.textContent = SM.formatCurrency(bankRow.perTx);
+        resBankEff.textContent = SM.formatPercent(bankRow.effPct, 2) + " effective drag";
+        resMonthlyVol.textContent = SM.formatCurrency(monthlyVol, "USD", 0);
+        resAnnualVol.textContent = SM.formatCurrency(monthlyVol * 12, "USD", 0) + " / year";
+
+        tableBody.innerHTML = results
+          .map(function (r, idx) {
+            var isWinner = idx === 0;
+            return (
+              '<tr class="' + (isWinner ? "winner-row" : "") + '">' +
+              "<td>" + r.name + (isWinner ? '<span class="winner-badge">Lowest Cost</span>' : "") + "</td>" +
+              "<td>" + SM.formatCurrency(r.perTx) + "</td>" +
+              "<td>" + SM.formatCurrency(r.monthly) + "</td>" +
+              "<td>" + SM.formatPercent(r.effPct, 2) + "</td>" +
+              "<td>" + SM.formatCurrency(r.annual, "USD", 0) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        var contextMsg = "On " + SM.formatCurrency(monthlyVol, "USD", 0) + "/mo in cross-border transfers, " + lowest.name + " saves " + SM.formatCurrency(annualSavingsVsBank, "USD", 0) + "/year compared to a traditional bank wire.";
+        SM.renderMonetization("monetization-cta", "payment-processors", contextMsg);
+      }
+
+      [amountEl, countEl, bankFxEl, bankFeeEl].forEach(function (el) {
+        el.addEventListener("input", calculate);
+      });
+      corridorEl.addEventListener("change", calculate);
+
+      calculate();
+      SM.renderRelatedTools("related-tools", "international-wire-fee-calculator");
+    })();
+  </script>
+</body>
+</html>
