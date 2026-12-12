@@ -57,6 +57,22 @@
       category: "SaaS & Email",
       description:
         "Model monthly churn impact on Customer Lifetime Value (LTV), CAC payback period, and 12-month ARR trajectory."
+    },
+    {
+      slug: "agency-margin-calculator",
+      url: "/agency-margin-calculator/",
+      title: "Agency Project Margin & Utilization Calculator",
+      category: "Freelance & Agency",
+      description:
+        "Calculate gross margin per client project, effective hourly rate, break-even hours, and the impact of scope creep."
+    },
+    {
+      slug: "saas-annual-discount-calculator",
+      url: "/saas-annual-discount-calculator/",
+      title: "Annual vs. Monthly SaaS Billing Cashflow Calculator",
+      category: "SaaS & Email",
+      description:
+        "Determine optimal annual-plan discount % to maximize upfront cashflow without eroding 12-month customer LTV."
     }
   ];
 
